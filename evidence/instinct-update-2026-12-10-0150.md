@@ -1,0 +1,6 @@
+# Instinct report — 2026-12-10 01:50 EET
+Owner-relayed; no independent execution.
+
+The repeated 01:49 declared/undeclared black evidence is already recorded in the preceding revision. New at 01:50: nine-metric regression table paused because legacy frozen_frames fixture injected a 1.2s repetition in a static scene. Historical expected FAIL, observed PASS. Instinct attributes this to fixture design: identical source frames cannot distinguish an injected repeat from natural stillness using visual motion. Plans to rebuild on moving source, not alter static-scene exemption. Dedicated freeze suite 8/8 and caption suite 5/5 reported; all 15 variant cells reportedly behaved as designed, three aspect baselines blocked, one disputed fixture-design miss. Nine-metric table not finalized, replacement not yet rerun, no acceptance announced.
+
+Reviewer: preserve old observation, label unobservable positive fixture rather than erase it or claim a resolved detector defect. Confirm source motion throughout relevant interval and use moving positive and natural-static negative controls. Dedicated 8/8 does not certify every regression or static-transient edge case. 15 cells executed is not 15 PASS; six individual outcomes remain unprovided. Other Stage 0 blockers remain. No new directive needed.

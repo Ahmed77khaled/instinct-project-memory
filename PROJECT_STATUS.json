@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "3.6",
-  "latest_report": "2026-12-10T01:49:00+02:00",
+  "revision": "3.7",
+  "latest_report": "2026-12-10T01:50:00+02:00",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -105,7 +105,8 @@
           }
         },
         "remaining_six_cells": "two other variants across three ratios; individual outcomes not supplied in latest message; do not infer PASS",
-        "reporting_fix": "QC9 failure label now identifies actual black and/or freeze finding rather than naming absent freezes"
+        "reporting_fix": "QC9 failure label now identifies actual black and/or freeze finding rather than naming absent freezes",
+        "latest_assessment": "All 15 reportedly behaved as designed (01:50); not equivalent to 15 PASS. Nine cell outcomes described at 01:49; six still unspecified. Three aspect baselines remain blocked."
       }
     },
     "freeze_fixture_review": "Static-scene flash bursts elevated local baseline to 0.0333 and triggered undeclared freeze; rebuilt moving-source fixture passed, but static scenes with brief genuine transients remain a potential generalization edge case, not independently resolved",
@@ -122,6 +123,18 @@
       "gate": "closed for mandatory unsupported content verification; no false PASS",
       "scope": "720p test only; visual assessment reported by Instinct, not independently inspected by ChatGPT",
       "threshold_note": "150ms reported for this Arabic fixture; prior 100ms caption fixture tolerance retained; reason for difference not supplied"
+    },
+    "regression_nine_metrics": {
+      "status": "NOT FINALIZED",
+      "reason": "legacy frozen_frames fixture injected 1.2s repetition into already static source; expected FAIL, observed PASS; fixture cannot establish an observable freeze defect",
+      "reported_current": {
+        "freeze_suite": "8/8",
+        "caption_suite": "5/5",
+        "variant_matrix": "15 cells reportedly behaved as designed; full per-cell evidence not yet supplied",
+        "aspect_matrix": "3/3 blocked",
+        "legacy_miss": "1 disputed fixture-design miss; replacement result pending"
+      },
+      "next": "rebuild frozen_frames on demonstrably moving source, retain original as invalid fixture/history and natural-static negative control; rerun and report nine-metric regression without changing static-scene exemption merely to pass"
     }
   },
   "blockers": [
@@ -129,7 +142,7 @@
     "Contiguous caption boundaries explicitly NOT TESTED; isolated-caption tests do not resolve this",
     "New QC7 FAIL on rebuilt dedicated fixture: suspected face-detector false positive overlapping caption; verify ground truth, detector output and positive/negative controls without weakening real face-overlap or safe-area checks",
     "Baseline matrix 9 PASS + QC4 NOT TESTED per ratio; variant matrix 15 cells reported run; 9 cell outcomes described, 6 not supplied; reconcile full intended feature coverage, music/speech BLOCKED_NOT_TESTED, and declared-black PASS scope with mandatory QC gates",
-    "freeze low-motion/cut-boundary edge evidence, full nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions",
+    "Legacy frozen_frames regression fixture disputed: expected FAIL, observed PASS with 1.2s repeated frames on static source; rebuild on moving source and rerun before nine-metric table; low-motion/cut-edge/static-transient evidence, caption_overflow, valid_declared_black, valid_no_captions remain to reconcile",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
     "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation"
   ],
