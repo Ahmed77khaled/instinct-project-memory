@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "3.5",
-  "latest_report": "2026-12-10T01:39:00+02:00",
+  "revision": "3.6",
+  "latest_report": "2026-12-10T01:49:00+02:00",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -64,7 +64,49 @@
         "1080x1920"
       ],
       "each": "9 PASS; QC4 NOT TESTED",
-      "remaining": "Arabic captions, music over speech, transitions, animated typography, intentional and unintended black across applicable ratios"
+      "remaining": "15-cell matrix execution reported complete; obtain actual per-cell results for two unspecified variants and reconcile Arabic coverage/animated typography/transitions with the agreed matrix scope; acceptance still incomplete",
+      "variant_matrix": {
+        "execution": "15 cells / five variants x three ratios reportedly completed; acceptance not complete",
+        "reported_cells": {
+          "music_over_speech": {
+            "ratios": 3,
+            "gate": "BLOCKED_NOT_TESTED",
+            "FAIL_count": 0,
+            "QC5": "PASS",
+            "LUFS": -16,
+            "dBTP": -2.2,
+            "true_peak_limit_dBTP": -1,
+            "clipped_windows": 0
+          },
+          "declared_black": {
+            "ratios": 3,
+            "gate": "PASS (reported)",
+            "detected_seconds": [
+              4,
+              4.633
+            ],
+            "declared_seconds": [
+              4,
+              4.6
+            ],
+            "end_delta_ms": 33,
+            "tolerance_ms_each_boundary": 50
+          },
+          "undeclared_black": {
+            "ratios": 3,
+            "gate": "REJECT",
+            "QC9": "FAIL",
+            "detected_seconds": [
+              4,
+              4.633
+            ],
+            "freeze_list": "empty",
+            "control": "same media, only EDL declaration removed"
+          }
+        },
+        "remaining_six_cells": "two other variants across three ratios; individual outcomes not supplied in latest message; do not infer PASS",
+        "reporting_fix": "QC9 failure label now identifies actual black and/or freeze finding rather than naming absent freezes"
+      }
     },
     "freeze_fixture_review": "Static-scene flash bursts elevated local baseline to 0.0333 and triggered undeclared freeze; rebuilt moving-source fixture passed, but static scenes with brief genuine transients remain a potential generalization edge case, not independently resolved",
     "arabic_caption_720p": {
@@ -86,7 +128,7 @@
     "Production actual content sync remains NOT TESTED; rebuilt dedicated fixture QC4/9/10 PASS reported, not a production acceptance pass",
     "Contiguous caption boundaries explicitly NOT TESTED; isolated-caption tests do not resolve this",
     "New QC7 FAIL on rebuilt dedicated fixture: suspected face-detector false positive overlapping caption; verify ground truth, detector output and positive/negative controls without weakening real face-overlap or safe-area checks",
-    "aspect-specific baseline matrix reported 9 PASS + QC4 NOT TESTED per ratio; remaining cross-feature matrix",
+    "Baseline matrix 9 PASS + QC4 NOT TESTED per ratio; variant matrix 15 cells reported run; 9 cell outcomes described, 6 not supplied; reconcile full intended feature coverage, music/speech BLOCKED_NOT_TESTED, and declared-black PASS scope with mandatory QC gates",
     "freeze low-motion/cut-boundary edge evidence, full nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
     "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation"
