@@ -1,4 +1,4 @@
-# Change log — revision 3 (2026-12-10, 01:04 Cairo)
+# Change log — revision 3.2 (2026-12-10, 01:27 Cairo)
 
 All implementation claims below are owner-relayed reports, not new execution by ChatGPT. The baseline PROJECT_HANDOFF.md is historical and should not override this delta.
 
@@ -14,3 +14,5 @@ All implementation claims below are owner-relayed reports, not new execution by 
 
 - 01:04: Partial actual content sync measurement PASS on modified gt4 synthetic fixture, two events −57/0 ms, 100 ms tolerance; ordinary render NOT TESTED; modified fixture QC9 and QC10 FAIL. 25th-percentile freeze baseline reverted, majority-internal-seconds rule reported 8/8. See [detailed update](evidence/instinct-update-2026-12-10-0104.md). Stage 0 remains OPEN.
 - GitHub target inspected via authenticated connector: default main, push permission true, visibility PUBLIC. Initial upload withheld. Owner subsequently explicitly requested upload despite warning. Revision 3.1 publishes sanitized text records only; private artifacts and raw message export withheld. No automatic sync established.
+
+- 01:27: reported three aspect-specific baseline plans, each 9 PASS + QC4 NOT TESTED; broader matrix remains (Arabic captions, music/speech, transitions, animated typography, declared/undeclared black). Caption 5/5, 600ms injection worst 650ms FAIL, freeze 8/8, synthetic content sync −28.5ms mean/57ms worst, runtime 26.9–28s, peak 473MB. Remaining matched OCR, nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions, 15 capabilities, Drive and ICC patch. No evidence of closure for earlier contiguous-cue NOT TESTED or modified fixture QC9/QC10 failures. Stage 0 OPEN. Stages 1–4 registered future, no execution. Stage 1 clarification: capability discovery umbrella with IKB feasibility workstream, no renumbering. Instinct reports GitHub read-only; ChatGPT remains authorized writer of continuity records, no extra access. See [01:27 report and review](evidence/instinct-update-2026-12-10-0127.md).

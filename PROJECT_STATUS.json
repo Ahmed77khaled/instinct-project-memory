@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "3.1",
-  "latest_report": "2026-12-10T01:04:00+02:00",
+  "revision": "3.2",
+  "latest_report": "2026-12-10T01:27:00+02:00",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -18,10 +18,13 @@
   },
   "metrics": {
     "freeze_regression": "8/8 reported after majority-internal-seconds rule; 25th percentile reverted",
-    "caption_timing": "5/5 isolated; gt4 adjacent cue boundaries NOT TESTED",
+    "caption_timing": "5/5 isolated cases reported, clean-reference 50ms; 600ms injected delay FAIL, worst measured 650ms; previous contiguous gt4 boundaries NOT TESTED not explicitly resolved",
     "caption_delay_ms": 600,
     "caption_tolerance_ms": 100,
-    "qc_runtime_s": 28,
+    "qc_runtime_s": {
+      "reported_min": 26.9,
+      "reported_max": 28
+    },
     "peak_memory_MB": 473,
     "content_sync": {
       "fixture": "modified gt4 flash/beep; two retained events",
@@ -39,20 +42,40 @@
       "QC9": "FAIL_UNEXPLAINED",
       "QC10": "FAIL_SOURCE_HASH_MISMATCH",
       "offset_matrix": "reported 0 through ±1000ms; raw results unavailable"
+    },
+    "resolution_matrix": {
+      "status": "PARTIALLY VERIFIED (reported)",
+      "plans": [
+        "1280x720",
+        "1920x1080",
+        "1080x1920"
+      ],
+      "each": "9 PASS; QC4 NOT TESTED",
+      "remaining": "Arabic captions, music over speech, transitions, animated typography, intentional and unintended black across applicable ratios"
     }
   },
   "blockers": [
-    "actual A/V content sync on representative output and correct matching, modified fixture QC9/QC10 failure",
-    "adjacent caption cue timing",
-    "aspect-specific EDL matrix",
-    "freeze low-motion and cut boundaries",
-    "full regressions and 15 EDL capabilities",
-    "integration, delivery and recovery evidence"
+    "mandatory actual A/V content sync NOT TESTED on ordinary three-ratio renders; confirm prior modified fixture QC9/QC10 failures resolved and match coverage verified",
+    "adjacent caption cue timing: previous gt4 NOT TESTED, latest report does not explicitly close it",
+    "aspect-specific baseline matrix reported 9 PASS + QC4 NOT TESTED per ratio; remaining cross-feature matrix",
+    "freeze low-motion/cut-boundary edge evidence, full nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions",
+    "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance"
   ],
   "synchronization": {
     "canonical_repository": "https://github.com/Ahmed77khaled/instinct-project-memory",
     "visibility": "public at last authenticated check; owner explicitly authorized sanitized publication",
     "automatic_instinct_to_github": "NOT ESTABLISHED",
-    "rule": "commit and verify each substantial update with authorized access"
+    "rule": "commit and verify each substantial update with authorized access",
+    "instinct_github_access": "READ_ONLY (reported 01:27)",
+    "writer": "ChatGPT via authorized existing GitHub connector on receipt of substantive updates; Instinct supplies sanitized patch/report, no additional credentials required"
+  },
+  "stage_1": {
+    "title": "Capability Discovery & Resource Intelligence",
+    "state": "FUTURE_NOT_STARTED",
+    "tracks": {
+      "A": "Capability Atlas: comprehensive tools, integrations, compute, resources, permissions and measured capabilities",
+      "B": "IKB feasibility: inventory knowledge sources, establish retrieval baseline/benchmark and evaluate architecture; no production vault, embeddings or indexing implementation until Stage 3"
+    },
+    "sequencing": "Both tracks under existing Stage 1, no new stages or renumbering; execute after Stage 0 acceptance; Stage 2 authorized cloud feasibility, Stage 3 shared skill library and IKB implementation"
   }
 }
