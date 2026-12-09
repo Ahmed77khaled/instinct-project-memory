@@ -1,4 +1,4 @@
-# Change log — revision 3.2 (2026-12-10, 01:27 Cairo)
+# Change log — revision 3.3 (2026-12-10, 01:31 Cairo)
 
 All implementation claims below are owner-relayed reports, not new execution by ChatGPT. The baseline PROJECT_HANDOFF.md is historical and should not override this delta.
 
@@ -16,3 +16,5 @@ All implementation claims below are owner-relayed reports, not new execution by 
 - GitHub target inspected via authenticated connector: default main, push permission true, visibility PUBLIC. Initial upload withheld. Owner subsequently explicitly requested upload despite warning. Revision 3.1 publishes sanitized text records only; private artifacts and raw message export withheld. No automatic sync established.
 
 - 01:27: reported three aspect-specific baseline plans, each 9 PASS + QC4 NOT TESTED; broader matrix remains (Arabic captions, music/speech, transitions, animated typography, declared/undeclared black). Caption 5/5, 600ms injection worst 650ms FAIL, freeze 8/8, synthetic content sync −28.5ms mean/57ms worst, runtime 26.9–28s, peak 473MB. Remaining matched OCR, nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions, 15 capabilities, Drive and ICC patch. No evidence of closure for earlier contiguous-cue NOT TESTED or modified fixture QC9/QC10 failures. Stage 0 OPEN. Stages 1–4 registered future, no execution. Stage 1 clarification: capability discovery umbrella with IKB feasibility workstream, no renumbering. Instinct reports GitHub read-only; ChatGPT remains authorized writer of continuity records, no extra access. See [01:27 report and review](evidence/instinct-update-2026-12-10-0127.md).
+
+- 01:30–01:31: Instinct explicitly confirms production content sync and contiguous-caption boundaries remain NOT TESTED; modified sync fixture QC9 remains unexplained FAIL, QC10 is explained FAIL from stale declared source hash. Plans to rebuild fixture rather than change freeze rule. Reports Stage 1 tracks A/B registered within original numbering s0–s14, Stage 2/3 unchanged, Stage 0 closure constraint persisted in stage record, GitHub read-only arrangement recorded. No new test result or acceptance. See [acknowledgement](evidence/instinct-update-2026-12-10-0131.md).

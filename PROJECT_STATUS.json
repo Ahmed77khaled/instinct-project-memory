@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "3.2",
-  "latest_report": "2026-12-10T01:27:00+02:00",
+  "revision": "3.3",
+  "latest_report": "2026-12-10T01:31:00+02:00",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -18,7 +18,7 @@
   },
   "metrics": {
     "freeze_regression": "8/8 reported after majority-internal-seconds rule; 25th percentile reverted",
-    "caption_timing": "5/5 isolated cases reported, clean-reference 50ms; 600ms injected delay FAIL, worst measured 650ms; previous contiguous gt4 boundaries NOT TESTED not explicitly resolved",
+    "caption_timing": "5/5 isolated cases reported; gt4 contiguous cue boundaries explicitly remain NOT TESTED (01:30)",
     "caption_delay_ms": 600,
     "caption_tolerance_ms": 100,
     "qc_runtime_s": {
@@ -38,9 +38,9 @@
       "tolerance_ms": 100,
       "audio_duration_s": 11.8,
       "video_duration_s": 11.8,
-      "ordinary_render": "NOT TESTED",
-      "QC9": "FAIL_UNEXPLAINED",
-      "QC10": "FAIL_SOURCE_HASH_MISMATCH",
+      "ordinary_render": "NOT TESTED on production renders, explicitly confirmed 01:30",
+      "QC9": "FAIL_UNEXPLAINED; rebuild test fixture rather than modify freeze rule",
+      "QC10": "FAIL_EXPECTED_SOURCE_HASH_MISMATCH on modified fixture; not a clean acceptance pass",
       "offset_matrix": "reported 0 through ±1000ms; raw results unavailable"
     },
     "resolution_matrix": {
@@ -55,8 +55,8 @@
     }
   },
   "blockers": [
-    "mandatory actual A/V content sync NOT TESTED on ordinary three-ratio renders; confirm prior modified fixture QC9/QC10 failures resolved and match coverage verified",
-    "adjacent caption cue timing: previous gt4 NOT TESTED, latest report does not explicitly close it",
+    "Actual content sync on production renders explicitly NOT TESTED; dedicated modified fixture QC9 unexplained FAIL and QC10 expected source fingerprint mismatch FAIL; rebuild clean fixture, preserve fail-closed gate",
+    "Contiguous caption boundaries explicitly NOT TESTED; isolated-caption tests do not resolve this",
     "aspect-specific baseline matrix reported 9 PASS + QC4 NOT TESTED per ratio; remaining cross-feature matrix",
     "freeze low-motion/cut-boundary edge evidence, full nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance"
@@ -66,7 +66,7 @@
     "visibility": "public at last authenticated check; owner explicitly authorized sanitized publication",
     "automatic_instinct_to_github": "NOT ESTABLISHED",
     "rule": "commit and verify each substantial update with authorized access",
-    "instinct_github_access": "READ_ONLY (reported 01:27)",
+    "instinct_github_access": "READ_ONLY; standing arrangement acknowledged by Instinct at 01:31",
     "writer": "ChatGPT via authorized existing GitHub connector on receipt of substantive updates; Instinct supplies sanitized patch/report, no additional credentials required"
   },
   "stage_1": {
@@ -76,6 +76,8 @@
       "A": "Capability Atlas: comprehensive tools, integrations, compute, resources, permissions and measured capabilities",
       "B": "IKB feasibility: inventory knowledge sources, establish retrieval baseline/benchmark and evaluate architecture; no production vault, embeddings or indexing implementation until Stage 3"
     },
-    "sequencing": "Both tracks under existing Stage 1, no new stages or renumbering; execute after Stage 0 acceptance; Stage 2 authorized cloud feasibility, Stage 3 shared skill library and IKB implementation"
-  }
+    "sequencing": "Both tracks under existing Stage 1, no new stages or renumbering; execute after Stage 0 acceptance; Stage 2 authorized cloud feasibility, Stage 3 shared skill library and IKB implementation",
+    "acknowledgement": "Instinct reported both tracks registered under Stage 1 at 01:31; all 15 stage records s0–s14 retained; Stage 2 and 3 confirmed unchanged"
+  },
+  "stage_0_closure_gate": "Instinct reports gate recorded in ICC stage record itself at 01:31; actual ICC record not independently inspected"
 }
