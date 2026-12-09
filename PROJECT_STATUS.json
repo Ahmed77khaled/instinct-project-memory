@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "3.3",
-  "latest_report": "2026-12-10T01:31:00+02:00",
+  "revision": "3.4",
+  "latest_report": "2026-12-10 (after 01:31 EET; exact time not supplied)",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -27,21 +27,34 @@
     },
     "peak_memory_MB": 473,
     "content_sync": {
-      "fixture": "modified gt4 flash/beep; two retained events",
-      "status": "PASS on modified synthetic fixture only",
+      "fixture": "rebuilt moving-source synthetic fixture, 0.5s flashes at 9.5s and 12.5s, continuous audio background",
+      "status": "QC4 PASS on rebuilt dedicated fixture only",
       "offsets_ms": [
-        -57,
+        0,
         0
       ],
-      "mean_signed_ms": -28.5,
-      "worst_absolute_ms": 57,
+      "mean_signed_ms": 0,
+      "worst_absolute_ms": 0,
       "tolerance_ms": 100,
-      "audio_duration_s": 11.8,
-      "video_duration_s": 11.8,
-      "ordinary_render": "NOT TESTED on production renders, explicitly confirmed 01:30",
-      "QC9": "FAIL_UNEXPLAINED; rebuild test fixture rather than modify freeze rule",
-      "QC10": "FAIL_EXPECTED_SOURCE_HASH_MISMATCH on modified fixture; not a clean acceptance pass",
-      "offset_matrix": "reported 0 through ±1000ms; raw results unavailable"
+      "audio_duration_s": null,
+      "video_duration_s": null,
+      "ordinary_render": "NOT TESTED on production renders; remains open",
+      "QC9": "PASS; zero freezes on rebuilt fixture",
+      "QC10": "PASS; updated declared EDL source fingerprint matches",
+      "offset_matrix": "reported 0 through ±1000ms; raw results unavailable",
+      "previous_fixture": {
+        "fixture": "modified gt4 flash/beep; two retained events",
+        "offsets_ms": [
+          -57,
+          0
+        ],
+        "mean_signed_ms": -28.5,
+        "worst_absolute_ms": 57,
+        "QC9": "FAIL; flash-induced motion inflated baseline in static scene",
+        "QC10": "FAIL; stale declared source hash",
+        "disposition": "historical results retained; fixture rebuilt, no freeze rule change reported"
+      },
+      "QC7": "FAIL; reported face detection on test pattern intersects caption despite all caption boxes inside safe area; suspected false positive, not independently verified; check unchanged"
     },
     "resolution_matrix": {
       "status": "PARTIALLY VERIFIED (reported)",
@@ -52,11 +65,13 @@
       ],
       "each": "9 PASS; QC4 NOT TESTED",
       "remaining": "Arabic captions, music over speech, transitions, animated typography, intentional and unintended black across applicable ratios"
-    }
+    },
+    "freeze_fixture_review": "Static-scene flash bursts elevated local baseline to 0.0333 and triggered undeclared freeze; rebuilt moving-source fixture passed, but static scenes with brief genuine transients remain a potential generalization edge case, not independently resolved"
   },
   "blockers": [
-    "Actual content sync on production renders explicitly NOT TESTED; dedicated modified fixture QC9 unexplained FAIL and QC10 expected source fingerprint mismatch FAIL; rebuild clean fixture, preserve fail-closed gate",
+    "Production actual content sync remains NOT TESTED; rebuilt dedicated fixture QC4/9/10 PASS reported, not a production acceptance pass",
     "Contiguous caption boundaries explicitly NOT TESTED; isolated-caption tests do not resolve this",
+    "New QC7 FAIL on rebuilt dedicated fixture: suspected face-detector false positive overlapping caption; verify ground truth, detector output and positive/negative controls without weakening real face-overlap or safe-area checks",
     "aspect-specific baseline matrix reported 9 PASS + QC4 NOT TESTED per ratio; remaining cross-feature matrix",
     "freeze low-motion/cut-boundary edge evidence, full nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance"
