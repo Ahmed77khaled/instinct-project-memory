@@ -1,0 +1,7 @@
+# Standing decisions
+- GitHub is the canonical continuity source. Owner explicitly approved public upload on 2026-12-10 after visibility warning; only sanitized technical records are authorized for this public edition. No private identifiers, raw account logs, credentials or private media. Keep stable URL, version history and verified readback.
+- Preserve v2.0 and v3.1, Stage 0–14, ICC single writer, Drive as Instinct archive, IKB and Concat future modules. No personal device access indefinitely until explicit approval. No unauthorized costs, credentials, public exposure, recurring wakes or external access.
+- Evidence before denial: ICC records, project memory, historical reports, Drive recovery archives, manifests, implementation files, test results, logs and previous conversations. UNKNOWN if evidence missing. Historical standalone vs recoverable vs integrated verification distinct.
+- Critical FAIL or mandatory NOT TESTED blocks delivery. No fake progress. Initial render plus at most two corrections; no deleting required content to pass.
+- Concat primary editable timeline; FFmpeg and Mirage support. No live project lock bypass. IKB private Obsidian-compatible Markdown, no paid Sync or embeddings or Notion dependency.
+- All user preferences and exact original directives remain authoritative where obtainable. The supplied handoff is a comprehensive summary, not a verbatim archive of all directives. Instinct reported full texts in its Drive; direct links unavailable.

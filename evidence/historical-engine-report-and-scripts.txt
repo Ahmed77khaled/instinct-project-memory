@@ -1,0 +1,497 @@
+IEE - Instinct Editing Engine
+Restore scripts and report (text bundle)
+The full archive (ZIP) could not be delivered on WhatsApp. These are the scripts and the report as plain text.
+
+
+======================================================================
+===== FILE: scripts/install_tesseract.sh  (BASH)
+======================================================================
+
+#!/usr/bin/env bash
+# Tesseract by Mirage - rootless install for Linux x86_64.
+# Usage: ./install_tesseract.sh [install-prefix]
+# Needs: bash, coreutils, python3, unzip, curl. No sudo, no Node.
+set -euo pipefail
+
+VERSION="0.10.0"                    # pinned by the skill bundle's references/cli-version.txt
+PLATFORM="linux-x86_64"
+URL="https://github.com/mirage-hq/Tesseract/releases/download/v${VERSION}"
+PREFIX="${1:-${XDG_DATA_HOME:-$HOME/.local/share}/Tesseract}"
+WORK="$(mktemp -d)"
+
+echo "== host checks"
+[ "$(uname -s)" = Linux ] || { echo "FAIL: needs Linux"; exit 1; }
+[ "$(uname -m)" = x86_64 ] || { echo "FAIL: needs x86_64 (got $(uname -m))"; exit 1; }
+GLIBC="$(getconf GNU_LIBC_VERSION | awk '{print $2}')"
+[ "$(printf '%s\n%s\n' 2.35 "$GLIBC" | sort -V | head -1)" = 2.35 ] || { echo "FAIL: needs glibc >= 2.35 (got $GLIBC)"; exit 1; }
+for t in python3 unzip curl sha256sum; do command -v "$t" >/dev/null || { echo "FAIL: missing $t"; exit 1; }; done
+echo "ok: $(uname -m), glibc $GLIBC"
+
+echo "== runtime libraries (not bundled by the CLI)"
+LD_CACHE="$(ldconfig -p 2>/dev/null || true)"
+if [ -z "$LD_CACHE" ]; then LD_CACHE="$(find /lib /usr/lib -name 'lib*.so.*' 2>/dev/null)"; fi
+for lib in libz.so.1 libasound.so.2 libstdc++.so.6 libvulkan.so.1; do
+  case "$LD_CACHE" in *"$lib"*) echo "ok: $lib" ;; *) echo "MISSING: $lib (needs an administrator)"; exit 1 ;; esac
+done
+if ! ls /usr/share/vulkan/icd.d/*.json >/dev/null 2>&1; then
+  echo "MISSING: no Vulkan ICD in /usr/share/vulkan/icd.d (install mesa-vulkan-drivers for lavapipe)"; exit 1
+fi
+if [ -e /usr/share/vulkan/icd.d/lvp_icd.x86_64.json ]; then
+  echo "ok: Mesa lavapipe present (CPU rendering)"
+else
+  echo "warn: lavapipe not found; a physical Vulkan GPU is required"
+fi
+
+echo "== download + checksum"
+curl -fsSL --retry 3 -o "$WORK/tesseract-${VERSION}-${PLATFORM}.zip" \
+  "$URL/tesseract-${VERSION}-${PLATFORM}.zip"
+curl -fsSL --retry 3 -o "$WORK/tesseract-${VERSION}-${PLATFORM}.zip.sha256" \
+  "$URL/tesseract-${VERSION}-${PLATFORM}.zip.sha256"
+( cd "$WORK" && sha256sum -c "tesseract-${VERSION}-${PLATFORM}.zip.sha256" )
+
+echo "== install to $PREFIX"
+unzip -q "$WORK/tesseract-${VERSION}-${PLATFORM}.zip" -d "$WORK/x"
+bash "$WORK/x/tesseract-${VERSION}-${PLATFORM}/install.sh" "$PREFIX"
+BIN="$PREFIX/bin/tsrct"
+"$BIN" --version
+
+echo "== agent skills (no Node needed)"
+if [ -d "$WORK/x/tesseract-${VERSION}-${PLATFORM}/skills" ]; then
+  mkdir -p "$PREFIX/skills"; cp -a "$WORK/x/tesseract-${VERSION}-${PLATFORM}/skills/." "$PREFIX/skills/"
+else
+  echo "note: skills ship in the GitHub repo, not in the CLI zip. Clone them:"
+  echo "  git clone --depth 1 https://github.com/mirage-hq/Tesseract.git && cp -a Tesseract/skills/. \"$PREFIX/skills/\""
+fi
+rm -rf "$WORK"
+echo "DONE: $BIN"
+
+
+
+======================================================================
+===== FILE: scripts/install_concat.sh  (BASH)
+======================================================================
+
+#!/usr/bin/env bash
+# Concat 0.2.14 - rootless extraction of the official Linux AppImage.
+# Usage: ./install_concat.sh [target-dir]   (default: ~/.local/share/Concat)
+# Needs: bash, curl, sha256sum. No sudo, no FUSE (--appimage-extract), no Rust build.
+set -euo pipefail
+
+VERSION="0.2.14"
+TAG="v${VERSION}"
+BASE="https://github.com/jub0t/Concat/releases/download/${TAG}"
+DEST="${1:-$HOME/.local/share/Concat}"
+WORK="$(mktemp -d)"
+
+echo "== host checks"
+[ "$(uname -s)" = Linux ] || { echo "FAIL: needs Linux"; exit 1; }
+[ "$(uname -m)" = x86_64 ] || { echo "FAIL: needs x86_64"; exit 1; }
+
+echo "== download + checksum"
+curl -fsSL --retry 3 -o "$WORK/Concat.AppImage" "$BASE/Concat-${VERSION}-x86_64.AppImage"
+curl -fsSL --retry 3 -o "$WORK/SHA256SUMS"  "$BASE/SHA256SUMS"
+EXPECTED="$(awk '/Concat-'"${VERSION}"'-x86_64.AppImage/{print $1}' "$WORK/SHA256SUMS")"
+ACTUAL="$(sha256sum "$WORK/Concat.AppImage" | awk '{print $1}')"
+[ -n "$EXPECTED" ] || { echo "FAIL: no checksum line for the AppImage"; exit 1; }
+[ "$EXPECTED" = "$ACTUAL" ] || { echo "FAIL: checksum mismatch ($ACTUAL != $EXPECTED)"; exit 1; }
+echo "ok: sha256 $ACTUAL"
+
+echo "== extract (rootless, no FUSE)"
+mkdir -p "$DEST"
+cd "$WORK" && chmod +x Concat.AppImage && ./Concat.AppImage --appimage-extract >/dev/null
+rm -rf "$DEST/app"; mv "$WORK/squashfs-root" "$DEST/app"
+BIN="$DEST/app/usr/bin/concat"
+
+echo "== shared libraries"
+MISSING="$(ldd "$BIN" 2>&1 | grep 'not found' || true)"
+[ -z "$MISSING" ] || { echo "FAIL: missing libraries:"; echo "$MISSING"; exit 1; }
+"$BIN" --version
+echo "DONE: $BIN"
+echo "Headless engine:  $BIN --mcp headless   (JSON-RPC 2.0 lines on stdin/stdout)"
+echo "Set CONCAT_MCP_ROOTS=/path/a:/path/b to let it write outside \$HOME."
+
+
+
+======================================================================
+===== FILE: scripts/pipeline.sh  (BASH)
+======================================================================
+
+#!/usr/bin/env bash
+# Reusable two-engine pipeline: Tesseract (edit + render) -> ffmpeg (normalise, check)
+# -> optional Concat pass (trim/title/export over JSON-RPC).
+# Usage: pipeline.sh <tsrct> <project.tsrct> <outdir> [concat-binary]
+set -euo pipefail
+TSRCT="$1"; PROJ="$2"; OUT="$3"; CONCAT="${4:-}"
+mkdir -p "$OUT"
+echo "== 1. Tesseract render (720p H.264 via external ffmpeg)"
+"$TSRCT" export --project "$PROJ" --output "$OUT/master.mp4" --resolution 720p --fps 30 \
+  --encoder-backend external-ffmpeg-command --ffmpeg-path "$(command -v ffmpeg)" --json
+echo "== 2. ffmpeg delivery pass (loudness to -16 LUFS, faststart)"
+ffmpeg -v error -i "$OUT/master.mp4" \
+  -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k \
+  -movflags +faststart "$OUT/delivery.mp4" -y
+echo "== 3. Verify (probe + real frames, not the encoder's word)"
+ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames \
+  -of default=nw=1 "$OUT/delivery.mp4"
+# 10 stills at 0.5 s intervals, one 5x2 sheet (start past the authored fade-in)
+ffmpeg -v error -ss 0.05 -i "$OUT/delivery.mp4" -vf "fps=2,scale=256:-1,tile=5x2" \
+  -frames:v 1 "$OUT/contact_sheet.png" -y
+echo "== 4. Concat pass (optional)"
+if [ -n "$CONCAT" ]; then python3 "$(dirname "$0")/concat_pass.py" "$CONCAT" "$OUT/delivery.mp4" "$OUT"; fi
+echo "DONE: $OUT"
+
+
+
+======================================================================
+===== FILE: scripts/make_test_footage.sh  (BASH)
+======================================================================
+
+#!/usr/bin/env bash
+# Regenerates the synthetic test footage (no private media, nothing uploaded).
+set -euo pipefail
+OUT="${1:-./synth}"; mkdir -p "$OUT"
+ffmpeg -v error -f lavfi -i "testsrc2=size=1280x720:rate=30:duration=6" \
+       -f lavfi -i "sine=frequency=440:duration=6" \
+       -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$OUT/clipA.mp4" -y
+ffmpeg -v error -f lavfi -i "gradients=size=1280x720:rate=30:duration=6:speed=0.1" \
+       -c:v libx264 -pix_fmt yuv420p "$OUT/clipB.mp4" -y
+echo "wrote $OUT/clipA.mp4 $OUT/clipB.mp4"
+
+
+
+======================================================================
+===== FILE: scripts/concat_client.py  (PYTHON)
+======================================================================
+
+"""Minimal JSON-RPC 2.0 client for Concat's stdio MCP server (no MCP library)."""
+import json, subprocess, os, threading, time
+
+class Concat:
+    def __init__(self, bin_path, roots=None, mode="headless"):
+        env = dict(os.environ)
+        if roots: env["CONCAT_MCP_ROOTS"] = roots
+        self.err = open("/tmp/cc/concat_server.err", "wb")
+        self.p = subprocess.Popen([bin_path, "--mcp", mode], stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=self.err, text=True, bufsize=1, env=env)
+        self._id = 0
+        self.peak_kb = 0
+        self._stop = False
+        self._t = threading.Thread(target=self._watch, daemon=True); self._t.start()
+        r = self.call("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                                     "clientInfo": {"name": "concat-jsonrpc-probe", "version": "0"}},
+                      _method_is_rpc=True)
+        self.server = r
+        self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}) + "\n")
+        self.p.stdin.flush()
+
+    def _watch(self):
+        while not self._stop:
+            try:
+                for line in open("/proc/%d/status" % self.p.pid):
+                    if line.startswith("VmHWM"):
+                        v = int(line.split()[1])
+                        if v > self.peak_kb: self.peak_kb = v
+            except Exception:
+                pass
+            time.sleep(0.1)
+
+    def call(self, name, args, _method_is_rpc=False):
+        self._id += 1
+        req = ({"jsonrpc": "2.0", "id": self._id, "method": name, "params": args}
+               if _method_is_rpc else
+               {"jsonrpc": "2.0", "id": self._id, "method": "tools/call",
+                "params": {"name": name, "arguments": args}})
+        self.p.stdin.write(json.dumps(req) + "\n"); self.p.stdin.flush()
+        while True:
+            line = self.p.stdout.readline()
+            if not line: raise RuntimeError("server closed: %s" % name)
+            line = line.strip()
+            if not line: continue
+            msg = json.loads(line)
+            if msg.get("id") != self._id:      # progress notification
+                continue
+            if "error" in msg: raise RuntimeError("%s -> %s" % (name, json.dumps(msg["error"])))
+            res = msg["result"]
+            if _method_is_rpc: return res
+            if res.get("isError"): raise RuntimeError("%s -> %s" % (name, res["content"][0]["text"]))
+            sc = res.get("structuredContent")
+            if sc is not None: return sc
+            txt = res["content"][0]["text"]
+            try: return json.loads(txt)
+            except Exception: return txt
+
+    def close(self):
+        self._stop = True
+        try: self.p.stdin.close()
+        except Exception: pass
+        try: self.p.wait(timeout=20)
+        except Exception: self.p.kill()
+
+
+
+======================================================================
+===== FILE: scripts/concat_pass.py  (PYTHON)
+======================================================================
+
+"""Optional Concat stage: import a rendered video, trim it, add a title, export a preview.
+Drives Concat's headless engine over JSON-RPC 2.0 on stdio. No MCP client library."""
+import json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from concat_client import Concat
+
+binp, src, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
+proj = os.path.join(outdir, "ConcatPass")
+os.makedirs(outdir, exist_ok=True)
+c = Concat(binp, roots="%s:%s" % (outdir, os.path.dirname(src)))
+try:
+    c.call("project_create", {"location": outdir, "name": "ConcatPass",
+           "video": {"width": 1280, "height": 720, "rateNum": 30, "rateDen": 1}})
+    mid = c.call("media_import", {"path": proj, "file": src})["createdId"]
+    tl = c.call("timeline_read", {"path": proj})["timeline"]
+    tid = sorted(tl["tracks"], key=lambda t: -t["index"])[0]["id"]
+    c.call("clip_add", {"path": proj, "mediaId": mid, "trackId": tid, "start": 0})
+    c.call("title_add", {"path": proj, "start": 0.3, "duration": 2.0,
+           "style": {"content": "CONCAT PASS", "fontSize": 0.1, "background": "#000000aa"}})
+    c.call("project_save", {"path": proj})
+    ex = c.call("export_start", {"path": proj, "output": os.path.join(outdir, "concat_pass.mp4"),
+                                 "height": 720})
+    print(json.dumps(c.call("export_wait", {"job": ex["job"], "timeoutSeconds": 600})))
+    print("peak_rss_kb", c.peak_kb)
+finally:
+    c.close()
+
+
+
+======================================================================
+===== FILE: scripts/concat_project_example.py  (PYTHON)
+======================================================================
+
+import json, sys, time, os, shutil
+sys.path.insert(0,"/tmp/cc")
+from concat_client import Concat
+BIN="/tmp/squashfs-root/usr/bin/concat"
+BASE="/tmp/cc/edits"; P=BASE+"/ConcatTest"
+shutil.rmtree(P, ignore_errors=True)
+log={}; steps=[]
+def step(name, fn):
+    t=time.time()
+    try:
+        r=fn(); steps.append({"step":name,"ok":True,"s":round(time.time()-t,2)}); return r
+    except Exception as e:
+        steps.append({"step":name,"ok":False,"error":str(e)}); raise
+t0=time.time()
+c=Concat(BIN, roots="/tmp/cc:/tmp/synth")
+try:
+    log["version"]=c.call("concat_version",{})
+    st=step("project_create", lambda: c.call("project_create",{"location":BASE,"name":"ConcatTest",
+            "video":{"width":1280,"height":720,"rateNum":30,"rateDen":1}}))
+    imp=step("media_import", lambda: c.call("media_import",{"path":P,"file":"/tmp/synth/clipA.mp4"}))
+    mid=imp["createdId"]
+    tl=step("timeline_read", lambda: c.call("timeline_read",{"path":P}))["timeline"]
+    tid=[t["id"] for t in sorted(tl["tracks"], key=lambda x:-x["index"])][0]
+    step("clip_add", lambda: c.call("clip_add",{"path":P,"mediaId":mid,"trackId":tid,"start":0}))
+    tl=c.call("timeline_read",{"path":P})["timeline"]
+    cid=tl["clips"][0]["id"]
+    step("clip_trim(6s->5s)", lambda: c.call("clip_trim",{"path":P,"clipId":cid,"edge":"end","delta":-1.0}))
+    ttl=step("title_add", lambda: c.call("title_add",{"path":P,"start":0.4,"duration":3.0,
+        "style":{"content":"CONCAT 0.2.14","fontSize":0.11,"color":"#ffffff","align":"left",
+                 "background":"#0a1024cc","backgroundRadius":0.02}}))
+    tcid=ttl["createdId"]
+    # 'at' is a fraction of the clip, per the server's own instructions
+    step("keyframe opacity 0@0",   lambda: c.call("keyframe_set",{"path":P,"clipId":tcid,"property":"opacity","at":0.0,"value":0.0}))
+    step("keyframe opacity 1@0.2", lambda: c.call("keyframe_set",{"path":P,"clipId":tcid,"property":"opacity","at":0.2,"value":1.0}))
+    step("keyframe offsetY 0.06@0",lambda: c.call("keyframe_set",{"path":P,"clipId":tcid,"property":"offsetY","at":0.0,"value":0.06}))
+    step("keyframe offsetY 0@0.25",lambda: c.call("keyframe_set",{"path":P,"clipId":tcid,"property":"offsetY","at":0.25,"value":0.0}))
+    step("project_save", lambda: c.call("project_save",{"path":P}))
+    log["project"]=c.call("project_get",{"path":P})
+    t1=time.time()
+    ex=step("export_start", lambda: c.call("export_start",{"path":P,"output":"/tmp/cc/edits/out/concat_preview.mp4","height":720}))
+    log["wait"]=step("export_wait", lambda: c.call("export_wait",{"job":ex["job"],"timeoutSeconds":300}))
+    log["export_s"]=round(time.time()-t1,2)
+finally:
+    log["peak_rss_kb"]=c.peak_kb; log["total_s"]=round(time.time()-t0,2); c.close()
+log["steps"]=steps
+json.dump(log,open("/tmp/cc/concat_log_clean.json","w"),indent=1)
+for s in steps: print(s)
+print("PEAK_RSS_KB",log["peak_rss_kb"],"TOTAL_S",log["total_s"],"EXPORT_S",log.get("export_s"))
+print("items:", json.dumps({k:{kk:vv for kk,vv in v.items() if kk in ("picture","start","len","lane")} for k,v in log["project"]["project"]["items"].items()})[:600])
+
+
+
+======================================================================
+===== FILE: REPORT.md  (MARKDOWN)
+======================================================================
+
+# Local video-engine test: Tesseract (Mirage) + Concat
+
+Date: 2026-12-09. Sandbox: Ubuntu 22.04.5, x86_64, kernel 7.3.4, 1 vCPU (Xeon 6975P),
+1.95 GB RAM, no /dev/dri. ffmpeg 8.1.3 at /opt/instinct/media/bin/ffmpeg (libx264, AAC).
+No sudo used, nothing purchased, no API or generation credits, no private media:
+all footage is synthetic (ffmpeg testsrc2 + gradients), nothing uploaded anywhere.
+
+## Verdict
+
+| Test | Result |
+|---|---|
+| Phase 1 host check (arch, glibc, Vulkan, lavapipe, system libs) | PASS |
+| Phase 1 rootless install of the prebuilt runtime + checksum | PASS |
+| Phase 1 CLI test | PASS |
+| Phase 1 five-second editable project (animated text, keyframes, transition, multiple layers) | PASS |
+| Phase 1 720p export with external ffmpeg + frame verification | PASS |
+| Phase 2 Concat rootless extraction, no missing libraries | PASS |
+| Phase 2 driving Concat headless from Python over JSON-RPC (create, import, trim, animated text, export) | PASS |
+| Phase 3 reusable workflow + restore scripts | PASS |
+| Concat GUI window / its socket JSON-RPC server (Settings > Automation) | NOT TESTED (no display) |
+| Concat gRPC and `concat-cli` | NOT TESTED (build-from-source only, no Rust toolchain) |
+
+CPU-only rendering works in this environment, for Tesseract through Mesa lavapipe.
+Concat rendered through its own software path with no GPU and no display.
+
+## Phase 1 - Tesseract 0.10.0
+
+Host: uname -m = x86_64, getconf GNU_LIBC_VERSION = 2.35, glibc 2.35 satisfies the
+documented 2.35+ floor. Vulkan loader libvulkan.so.1.3.204 present; ICDs include
+lvp_icd.x86_64.json (Mesa lavapipe) plus intel/radeon/virtio. zlib, ALSA,
+libstdc++, libvulkan.so.1 all present. No GPU device node, so lavapipe is the renderer.
+
+Proof that Vulkan is really required and lavapipe is really used:
+- VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json tsrct preview ... -> renders.
+- VK_ICD_FILENAMES=/nonexistent.json tsrct preview ... -> fails with the CLI's
+  "no suitable GPU adapter" troubleshooting text naming mesa-vulkan-drivers/lavapipe.
+
+Install (no sudo, no Node):
+  curl -fsSL -o tesseract-0.10.0-linux-x86_64.zip <release asset>
+  curl -fsSL -o tesseract-0.10.0-linux-x86_64.zip.sha256 <release asset>
+  sha256sum -c tesseract-0.10.0-linux-x86_64.zip.sha256   -> OK, 2f0505a7d8cd9c5d...a81b1
+  unzip ... && bash tesseract-0.10.0-linux-x86_64/install.sh
+  -> Installed: ~/.local/share/Tesseract/bin/tsrct ; tsrct 0.10.0 (a002dfd4)
+
+Version note: the pinned version in the skill bundle (references/cli-version.txt) is
+0.10.0, while the Linux marketing page still says 0.2.0. The skill pin wins; the
+release asset for 0.10.0 exists and verified.
+
+Agent skills: the CLI zip does NOT contain the skills; they live in the GitHub repo.
+Installed without Node/npx by copying the repo's skills/ (tesseract-3d, -audio,
+-design, -editor, -motion, -video, 2.6 MB) into ~/.local/share/Tesseract/skills.
+
+The five-second project (project.tsrct, 3.6 MB, self-contained with footage and fonts):
+5 layers - two video layers (testsrc2 and gradients, 1280x720, 6 s sources trimmed to
+2.6 s each), a rounded dark panel (Rect layer), a headline and a subtitle (point text,
+Noto Sans Bold/Regular imported and embedded). Keyframes: opacity on all five layers,
+plus positionY and scaleX/scaleY on the headline and positionY on the subtitle.
+Transition: a 200 ms opacity crossfade between the two video layers at 2.4-2.6 s.
+
+Export (external ffmpeg backend, because the Linux bundle has no H.264 encoder):
+  tsrct export --project project.tsrct --output Preview_720p.mp4 --resolution 720p \
+    --fps 30 --encoder-backend external-ffmpeg-command \
+    --ffmpeg-path /opt/instinct/media/bin/ffmpeg --json
+  -> 150/150 frames, 11.5 s wall clock (~15 fps), renderSecondsPerFrame 0.054,
+     peak RSS 370 MB (measured from /proc VmHWM), output 4,133,016 bytes.
+  ffprobe: h264 1280x720 30/1, 150 frames, aac audio, duration 5.000000.
+  Frames decoded from the export at 0.5 / 2.5 / 4.0 s were inspected as images: the
+  text, panel and the crossfade blend match the previews, so the file is valid, not
+  just well-formed. A filmstrip (Previews/Filmstrip.png) samples every 250 ms.
+
+## Phase 2 - Concat 0.2.14
+
+Release: Concat-0.2.14-x86_64.AppImage, 143,313,400 bytes, SHA256SUMS verified
+962a36402351b4d8c2d87f280094ec28628c184ccf36810fefb08138f34e26e8.
+Rootless extraction with the AppImage's own --appimage-extract (no FUSE, no sudo,
+no dpkg). ldd on usr/bin/concat: zero "not found" entries; the bundle carries its
+own libs. `concat --version` -> concat 0.2.14.
+
+Documentation read: README, docs/MCP.md, the developer docs at concatapp.com/docs
+(quick start, transports, methods). What they establish: the socket JSON-RPC server
+(Settings > Automation) needs the GUI window, `concat-cli` and gRPC need a build
+from source, and `concat --mcp` is in every release. So MCP is not assumed - it is
+the only headless JSON-RPC door in a prebuilt release, and it is plain
+newline-delimited JSON-RPC 2.0 on stdio, which Python can speak without any MCP
+library. That is the route taken: `concat --mcp headless`.
+
+No Rust build was attempted (none needed).
+
+Python driver (scripts/concat_client.py, ~70 lines): spawns the binary, sends
+initialize, then tools/call frames, reads responses line by line, ignores progress
+notifications. tools/list returned 50 tools.
+
+Working run (scripts/concat_project_example.py), all steps ok:
+  project_create 1280x720@30 -> media_import clipA.mp4 (6.0 s, hasAudio) ->
+  clip_add on lane t2 -> clip_trim end -1.0 s (6.0 s -> 5.0 s) -> title_add
+  "CONCAT 0.2.14" at 0.4 s for 3.0 s with a plate -> keyframe_set opacity and
+  offsetY -> project_save -> export_start height 720 -> export_wait.
+  Export 150 frames in 4.51 s, peak RSS 72.7 MB, output 2,688,015 bytes.
+  ffprobe: h264 1280x720 30/1, 150 frames, aac, duration 5.000000.
+  Frames decoded from the export at 0.55 s and 1.5 s show the title sliding up and
+  fading in, then fully painted over the plate. Valid.
+
+Two API mismatches found while doing it (both cost a failed call):
+1. `keyframe_set` documents `at` as seconds; the server's own initialize text says
+   keyframe positions are fractions of the clip 0..1, and the stored keys confirm
+   the fraction reading (at 0.4 landed at 1.2 s of a 3 s clip). Use 0..1.
+2. `keyframe_clear` requires an `at` argument even though the description reads as
+   "clear the property"; without it the call is rejected and old keys stay.
+Also: a bare `concat` prints a usage error rather than help; it needs one of
+--project/--mcp/--schema/--version/--smoke.
+
+## Phase 3 - Integration
+
+scripts/install_tesseract.sh - host checks (x86_64, glibc 2.35, python3, unzip,
+curl, the four host libraries, a Vulkan ICD, lavapipe), download, checksum, install
+to a prefix, version check, skills copy note. Verified from scratch into a fresh
+prefix: 37.7 s end to end.
+scripts/install_concat.sh - download, SHA256SUMS check, --appimage-extract into a
+target dir, ldd gate, version. Verified from scratch: 3.7 s.
+scripts/pipeline.sh - Tesseract export (external ffmpeg) -> ffmpeg delivery pass
+(-16 LUFS loudnorm, faststart) -> ffprobe + a 5x2 contact sheet of real frames ->
+optional Concat pass over JSON-RPC. Whole chain ran in 16.6 s:
+master.mp4 4,133,016 B, delivery.mp4 4,154,375 B (5.1 s: loudnorm pads the audio),
+concat_pass.mp4 1,793,922 B (153 frames). Peak RSS per stage: Tesseract 370 MB,
+Concat 71 MB.
+Restore check: the freshly installed prefix rendered the archived project.tsrct to
+a byte-identical-size still (217,836 B), so the project file plus scripts restore
+the setup.
+
+## Costs and limits worth knowing
+
+- Tesseract render speed here: ~15 fps at 720p on one CPU core (11.5 s for 5 s of
+  video). A minute of 720p would be about 2 minutes; 1080p or 4K will be slower.
+- Memory: Tesseract peaked at 370 MB for 720p with text and two video layers.
+  Fine in 1.9 GB, but 4K on a bigger canvas should be watched.
+- Tesseract has no dedicated visual transition primitive: the action schema's only
+  crossfade (addFxTrackCrossfade) is for audio tracks. A picture transition has to
+  be authored as overlapping layers with opacity keyframes, which is what the test
+  project does and what the document keeps editable.
+- The Linux Tesseract bundle has no H.264 encoder; MP4 export needs the external
+  ffmpeg backend. That is documented and is what the pipeline uses.
+- Concat's headless engine is small and fast (72 MB, 4.5 s for 5 s of 720p) but its
+  edit vocabulary over MCP is narrower than the GUI's, and the JSON-RPC socket needs
+  the window. For agent-driven work, `--mcp headless` is the usable path.
+- XDG_RUNTIME_DIR is unset here, so both engines print harmless ALSA/XDG warnings.
+
+## Content aimed at the agent, not at a person installing software
+
+dev.mirage.app/tesseract/instinct carries a block labelled as a prompt to start
+from, written in the imperative to an agent: it tells the reader's agent to set up
+Tesseract, check the environment, verify checksums, confirm a preview renders, and
+then to ask the user what they want to make and which brand references or source
+assets they have. The Linux page (dev.mirage.app/tesseract/linux) has the same
+kind of block. The GitHub README also says to paste a one-line setup prompt into
+the agent's chat.
+These are marketing-page prompts for a user to paste, not attacks, but they are
+instructions addressed to an agent rather than to a human installer. I did not
+follow them: no question was put to the user about what to make, and no assets were
+requested. Only the technical install steps were used. Recorded here so the same
+text is not mistaken for the user's brief later.
+
+## Files
+
+- projects/tesseract-project.tsrct - the editable Tesseract project (5 layers,
+  embedded footage and fonts)
+- projects/tesseract-edits.json - the exact action batch that built it
+- projects/Preview_720p.mp4 - the 720p export (attached separately)
+- projects/Filmstrip.png - 250 ms filmstrip of the project
+- concat/ConcatTest - the Concat project folder (concat.json + project.concat)
+- concat/concat_preview.mp4 - the Concat export (attached separately)
+- concat/concat_pass.mp4 - the pipeline's Concat stage over the Tesseract render
+- scripts/* - install, pipeline, Python JSON-RPC client, test-footage generator
+- logs/* - run logs, the export progress stream, decoded frames, contact sheet

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "revision": "3.1",
+  "latest_report": "2026-12-10T01:04:00+02:00",
+  "source": "Owner-relayed Instinct reports; not independent runtime verification",
+  "active_stage": 0,
+  "stage_state": "OPEN",
+  "next_stage": 1,
+  "personal_device_execution": "POSTPONED_INDEFINITELY",
+  "modules": {
+    "ICC": "reported operational baseline, manual activation/reload, owner acceptance incomplete",
+    "IEE_analysis": "reported 29/29 known synthetic fixture",
+    "IEE_director_render": "initial reported demo",
+    "IEE_QC": "in progress, delivery blocked",
+    "IEE_delivery_memory": "not finally accepted",
+    "Concat": "historical standalone smoke; current integration unverified; assistant editor future",
+    "IKB": "future; stage 1 feasibility; stage 3 implementation"
+  },
+  "metrics": {
+    "freeze_regression": "8/8 reported after majority-internal-seconds rule; 25th percentile reverted",
+    "caption_timing": "5/5 isolated; gt4 adjacent cue boundaries NOT TESTED",
+    "caption_delay_ms": 600,
+    "caption_tolerance_ms": 100,
+    "qc_runtime_s": 28,
+    "peak_memory_MB": 473,
+    "content_sync": {
+      "fixture": "modified gt4 flash/beep; two retained events",
+      "status": "PASS on modified synthetic fixture only",
+      "offsets_ms": [
+        -57,
+        0
+      ],
+      "mean_signed_ms": -28.5,
+      "worst_absolute_ms": 57,
+      "tolerance_ms": 100,
+      "audio_duration_s": 11.8,
+      "video_duration_s": 11.8,
+      "ordinary_render": "NOT TESTED",
+      "QC9": "FAIL_UNEXPLAINED",
+      "QC10": "FAIL_SOURCE_HASH_MISMATCH",
+      "offset_matrix": "reported 0 through ±1000ms; raw results unavailable"
+    }
+  },
+  "blockers": [
+    "actual A/V content sync on representative output and correct matching, modified fixture QC9/QC10 failure",
+    "adjacent caption cue timing",
+    "aspect-specific EDL matrix",
+    "freeze low-motion and cut boundaries",
+    "full regressions and 15 EDL capabilities",
+    "integration, delivery and recovery evidence"
+  ],
+  "synchronization": {
+    "canonical_repository": "https://github.com/Ahmed77khaled/instinct-project-memory",
+    "visibility": "public at last authenticated check; owner explicitly authorized sanitized publication",
+    "automatic_instinct_to_github": "NOT ESTABLISHED",
+    "rule": "commit and verify each substantial update with authorized access"
+  }
+}
