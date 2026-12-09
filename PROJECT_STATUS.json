@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "3.4",
-  "latest_report": "2026-12-10 (after 01:31 EET; exact time not supplied)",
+  "revision": "3.5",
+  "latest_report": "2026-12-10T01:39:00+02:00",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -66,7 +66,21 @@
       "each": "9 PASS; QC4 NOT TESTED",
       "remaining": "Arabic captions, music over speech, transitions, animated typography, intentional and unintended black across applicable ratios"
     },
-    "freeze_fixture_review": "Static-scene flash bursts elevated local baseline to 0.0333 and triggered undeclared freeze; rebuilt moving-source fixture passed, but static scenes with brief genuine transients remain a potential generalization edge case, not independently resolved"
+    "freeze_fixture_review": "Static-scene flash bursts elevated local baseline to 0.0333 and triggered undeclared freeze; rebuilt moving-source fixture passed, but static scenes with brief genuine transients remain a potential generalization edge case, not independently resolved",
+    "arabic_caption_720p": {
+      "render": "PASS_VISUAL_REPORTED; connected Arabic glyphs, RTL, no missing-glyph boxes",
+      "timing": "PASS_REPORTED",
+      "worst_offset_ms": 50,
+      "tolerance_ms": 150,
+      "content_verification": "NOT TESTED",
+      "reason": "Tesseract installed languages eng and osd only; ara missing",
+      "checker_fix": "Query installed OCR languages; unsupported cue language returns NOT TESTED with reason and install_ocr_language remediation code; timing measured independently",
+      "english_language_mapping": "en -> eng; fixed after transient regression",
+      "regression": "5/5 caption and 8/8 freeze reported",
+      "gate": "closed for mandatory unsupported content verification; no false PASS",
+      "scope": "720p test only; visual assessment reported by Instinct, not independently inspected by ChatGPT",
+      "threshold_note": "150ms reported for this Arabic fixture; prior 100ms caption fixture tolerance retained; reason for difference not supplied"
+    }
   },
   "blockers": [
     "Production actual content sync remains NOT TESTED; rebuilt dedicated fixture QC4/9/10 PASS reported, not a production acceptance pass",
@@ -74,7 +88,8 @@
     "New QC7 FAIL on rebuilt dedicated fixture: suspected face-detector false positive overlapping caption; verify ground truth, detector output and positive/negative controls without weakening real face-overlap or safe-area checks",
     "aspect-specific baseline matrix reported 9 PASS + QC4 NOT TESTED per ratio; remaining cross-feature matrix",
     "freeze low-motion/cut-boundary edge evidence, full nine-metric regression, caption_overflow, valid_declared_black, valid_no_captions",
-    "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance"
+    "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
+    "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation"
   ],
   "synchronization": {
     "canonical_repository": "https://github.com/Ahmed77khaled/instinct-project-memory",
