@@ -1,0 +1,8 @@
+# IEE short status update — 2026-12-10
+Exact report time unspecified; owner-relayed Instinct message, not independent execution.
+
+Instinct reports current work is only freeze detection. Two cases are still incorrect; investigating how to distinguish them without adjusting numbers merely to pass. No case names, measurements, or new test outcomes supplied. Earlier reported test results retained with their original scope.
+
+Instinct lists four immediate blockers: no real camera footage (blocks two items, not individually named in latest report); production A/V sync needs synchronous visual/audio event(s); Arabic caption text OCR English-only; two unresolved freeze cases. Requests any real mobile-camera video, about one minute sufficient, at owner's convenience. No footage provided yet. Prior real-footage Layer 1 and face-overlap validation requirements remain; a suitable sample may help both, plus sync. No assertion that other previously recorded blockers have closed.
+
+Reviewer suggests short original camera clip with consent/private neutral background, natural movement/stillness, ordinary speech, several clearly visible audible claps/taps spread through retained segments, preferably landscape 720p/30fps and within reported ~26MB Drive transfer limit. Share privately, no public upload or personal-device access. No new directive needed; continue existing checklist. Stage 0 OPEN. ICC tested command-persistence result unchanged.

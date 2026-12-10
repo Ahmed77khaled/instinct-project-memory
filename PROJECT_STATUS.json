@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "4.3",
-  "latest_report": "2026-12-10 (after 02:35 EET; exact report time unspecified)",
+  "revision": "4.4",
+  "latest_report": "2026-12-10 (after ICC persistence acceptance; exact time unspecified)",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -11,7 +11,7 @@
     "ICC": "Command persistence end-to-end test PASS reported by Instinct on fresh owner-originated command; receipt, completed execution, reopen persistence and duplicate activation verified by Instinct; owner-side visual confirmation not supplied; broader historical ICC limitations unchanged",
     "IEE_analysis": "Layers 1–2 reported frozen; analysis 29/29 historical known fixture; real camera footage acceptance still open",
     "IEE_director_render": "Initial reported demo; Layer 2 frozen; Layer 3 not separately reaccepted",
-    "IEE_QC": "Layer 4 active; ten checks, five verdicts, fail-closed gate, max two corrections, EDL adapter and dedup reported implemented; Stage 0 not accepted",
+    "IEE_QC": "Layer 4 active; current reported work limited to two unresolved freeze-check cases; no new measured result or Stage 0 closure",
     "IEE_delivery_memory": "not finally accepted",
     "Concat": "historical standalone smoke; current integration unverified; assistant editor future",
     "IKB": "future; stage 1 feasibility; stage 3 implementation"
@@ -132,7 +132,7 @@
       "threshold_note": "150ms reported for this Arabic fixture; prior 100ms caption fixture tolerance retained; reason for difference not supplied"
     },
     "regression_nine_metrics": {
-      "status": "NOT FINALIZED; replacement moving-source freeze fixture now reportedly detects 1.5s repetition at 3.5s; complete regression table pending",
+      "status": "NOT FINALIZED; two unresolved freeze cases reported; details and rerun pending",
       "reason": "legacy frozen_frames fixture injected 1.2s repetition into already static source; expected FAIL, observed PASS; fixture cannot establish an observable freeze defect",
       "reported_current": {
         "freeze_suite": "8/8",
@@ -178,8 +178,10 @@
         }
       ],
       "legacy": "Old fixture and historical result preserved in fixtures/legacy, no overwrite",
-      "scope": "Visible screenshot; full first message is truncated; raw logs, complete regression and exact implementation not independently inspected"
-    }
+      "scope": "Visible screenshot; full first message is truncated; raw logs, complete regression and exact implementation not independently inspected",
+      "latest": "Two freeze cases remain incorrect according to latest report; case identities, expected/actual outcomes and measurements not provided. Do not infer that earlier 8/8 was invalidated or that these are the same cases. Instinct reports investigating distinction without tuning numbers merely to pass."
+    },
+    "latest_focus": "Freeze only; other acceptance work remains outstanding. Latest abbreviated list of four blockers does not supersede previous open items without evidence."
   },
   "blockers": [
     "Production actual content sync remains NOT TESTED; rebuilt dedicated fixture QC4/9/10 PASS reported, not a production acceptance pass",
@@ -189,7 +191,8 @@
     "Replacement moving freeze fixture reportedly rejects 1.5s repetition at 3.5s, natural-static PASS and whole-shot held during source pan FAIL; legacy preserved; full regression and remaining edge cases pending",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
     "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation",
-    "Real camera footage Layer 1 acceptance open; prior reported Drive download cap; use owner-authorized short sample if supplied, do not imply fixture-only result validates actual footage"
+    "Real camera footage Layer 1 acceptance open; prior reported Drive download cap; use owner-authorized short sample if supplied, do not imply fixture-only result validates actual footage",
+    "Latest status: two unresolved freeze cases not identified; obtain exact cases/expected vs actual outcomes in regression evidence; no threshold tuning solely to pass. Owner footage requested; no supplied sample yet."
   ],
   "synchronization": {
     "canonical_repository": "https://github.com/Ahmed77khaled/instinct-project-memory",
@@ -228,7 +231,12 @@
       "replay_response": "already completed; not executed again"
     },
     "academic_side_tasks": "Separate from IEE; awaiting owner decisions; no deletion authorized. Private details withheld from public repository.",
-    "ICC_remaining": "Owner may confirm existing Commands row visually; no further command required for same test. Existing live auto-refresh/wake, newly created empty File restore and other previously unverified ICC features not closed by this test. Submission column deferred cosmetic backlog."
+    "ICC_remaining": "Owner may confirm existing Commands row visually; no further command required for same test. Existing live auto-refresh/wake, newly created empty File restore and other previously unverified ICC features not closed by this test. Submission column deferred cosmetic backlog.",
+    "real_footage": {
+      "status": "REQUESTED_NOT_SUPPLIED",
+      "request": "Any real camera/mobile video, up to about one minute, when owner has time; include synchronous visible motion and sound for content-sync test",
+      "reviewer_suggestion": "20–30s original phone video, landscape 720p/30fps if practical, neutral background, consenting subject or owner's hands/face, speech and several visible claps/taps spaced through clip, moving and genuinely static intervals. Preserve original timing and avoid edited/messaging-transcoded copies where possible. Keep within previously reported ~26MB Drive download limit or use shorter original; exact transfer limit not independently verified. Share privately only; no access to personal device or public upload."
+    }
   },
-  "latest_report_time_basis": "Owner-relayed follow-up, exact timestamp not supplied"
+  "latest_report_time_basis": "Owner-relayed status, no exact timestamp supplied"
 }
