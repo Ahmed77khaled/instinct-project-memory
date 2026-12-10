@@ -1,4 +1,4 @@
-# Change log — revision 4.2 (2026-12-10, 02:35 Cairo)
+# Change log — revision 4.3 (2026-12-10 after 02:35 Cairo)
 
 All implementation claims below are owner-relayed reports, not new execution by ChatGPT. The baseline PROJECT_HANDOFF.md is historical and should not override this delta.
 
@@ -36,3 +36,5 @@ All implementation claims below are owner-relayed reports, not new execution by 
 - ICC follow-up: single-writer command persistence reportedly implemented; duplicate record returns same ID with no extra row, duplicate start and start after completion rejected, failure reason emitted. Prior 02:27 command not reexecuted or backfilled. Fresh owner end-to-end acceptance remains pending. No separate submission-time/failure-reason columns; reason in result. Timestamp persistence not demonstrated. Reviewer recommends defer UI changes until core acceptance. No new IEE results. [Report](evidence/instinct-update-2026-12-10-icc-persistence-repair.md).
 
 - 02:34–02:35 screenshot: QC9 narrower EDL-mapped source-window exemption implemented as reported, thresholds unchanged. Natural-static PASS, moving 1.5s repetition at 3.5s FAIL, whole-shot hold while source pans FAIL. Legacy retained. Full regression pending. Matrix fifth variant base English-caption render; 3 base aspect cells + 12 variant cells =15; table pending. QC7 not started, confidence 0.4 reported and score omitted, requires real-face controls. Fresh ICC_ACCEPTANCE_TEST_001 reportedly recorded on receipt and started once; actual ID, completion, reopen/replay evidence pending. First screenshot message truncated; no claim beyond visible text. [Report](evidence/instinct-update-2026-12-10-0235.md).
+
+- ICC fresh command journey PASS reported: received before execution attempts 0; completed once attempts 1, 44s, IEE report result; reopened same URL, stable ID/status/text; replay rejected, no new row, attempts 1. Historical 02:27 command not backfilled or rerun. Submission time reportedly stored, completion time shown; reviewer recommends defer display-only column. Owner-side visual evidence not supplied; broader ICC limitations remain. No new IEE evidence, Stage 0 OPEN. [Report](evidence/instinct-update-2026-12-10-icc-acceptance.md).

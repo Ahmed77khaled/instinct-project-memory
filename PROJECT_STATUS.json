@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "revision": "4.2",
-  "latest_report": "2026-12-10T02:35:00+02:00",
+  "revision": "4.3",
+  "latest_report": "2026-12-10 (after 02:35 EET; exact report time unspecified)",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
   "next_stage": 1,
   "personal_device_execution": "POSTPONED_INDEFINITELY",
   "modules": {
-    "ICC": "Persistence repair and internal dedup reported; fresh owner command received/recorded, execution started 02:35; end-to-end proof not yet supplied",
+    "ICC": "Command persistence end-to-end test PASS reported by Instinct on fresh owner-originated command; receipt, completed execution, reopen persistence and duplicate activation verified by Instinct; owner-side visual confirmation not supplied; broader historical ICC limitations unchanged",
     "IEE_analysis": "Layers 1–2 reported frozen; analysis 29/29 historical known fixture; real camera footage acceptance still open",
     "IEE_director_render": "Initial reported demo; Layer 2 frozen; Layer 3 not separately reaccepted",
     "IEE_QC": "Layer 4 active; ten checks, five verdicts, fail-closed gate, max two corrections, EDL adapter and dedup reported implemented; Stage 0 not accepted",
@@ -189,7 +189,6 @@
     "Replacement moving freeze fixture reportedly rejects 1.5s repetition at 3.5s, natural-static PASS and whole-shot held during source pan FAIL; legacy preserved; full regression and remaining edge cases pending",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
     "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation",
-    "ICC fresh owner test reportedly received/recorded and started once; await actual stable ID, completed result, persistence after reopen and replay proof; timestamp persistence not yet demonstrated",
     "Real camera footage Layer 1 acceptance open; prior reported Drive download cap; use owner-authorized short sample if supplied, do not imply fixture-only result validates actual footage"
   ],
   "synchronization": {
@@ -221,11 +220,15 @@
         "start_after_completion": "rejected",
         "failure_path": "failure reason present"
       },
-      "fresh_owner_test": "IN PROGRESS_REPORTED 02:35; ICC_ACCEPTANCE_TEST_001 received and recorded on receipt, execution started once. Actual ID, completed result, persistence after reopen and replay evidence pending.",
-      "display_limitations": "No dedicated submission-time or failure-reason column. Failure reason appears in result. Submission timestamp persistence not demonstrated in this report. No UI changes authorized; reviewer recommends defer cosmetic columns until core acceptance.",
-      "overall": "PARTIAL; owner end-to-end acceptance pending"
+      "fresh_owner_test": "PASS_REPORTED; ICC_ACCEPTANCE_TEST_001; received before execution, attempts 0; completed, attempts 1, duration 44s; same ID/status/result after reopen; duplicate activation rejected, no duplicate row, attempts remain 1",
+      "display_limitations": "Submission time reportedly persisted internally, completion time displayed; no separate submission-time column. Failure reason shown in result. Reviewer recommends deferring UI-only change; no data deletion or schema changes. Underlying timestamp and actual dashboard view not independently inspected.",
+      "overall": "PASS_REPORTED for tested command persistence journey; independent owner-side visual confirmation not supplied; not blanket ICC final acceptance",
+      "command_id": "Withheld from public record; stable ID supplied in owner-relayed report",
+      "result": "Reported identical to IEE status report",
+      "replay_response": "already completed; not executed again"
     },
-    "academic_side_tasks": "Separate from IEE; awaiting owner decisions; no deletion authorized. Private details withheld from public repository."
+    "academic_side_tasks": "Separate from IEE; awaiting owner decisions; no deletion authorized. Private details withheld from public repository.",
+    "ICC_remaining": "Owner may confirm existing Commands row visually; no further command required for same test. Existing live auto-refresh/wake, newly created empty File restore and other previously unverified ICC features not closed by this test. Submission column deferred cosmetic backlog."
   },
-  "latest_report_time_basis": "Visible screenshot messages at 02:34–02:35 EET; first message partially truncated by Read more"
+  "latest_report_time_basis": "Owner-relayed follow-up, exact timestamp not supplied"
 }
