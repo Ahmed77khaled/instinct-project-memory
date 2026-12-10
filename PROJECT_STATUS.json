@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "revision": "4.0",
-  "latest_report": "2026-12-10 (after 02:28 EET; exact report time unspecified)",
+  "revision": "4.1",
+  "latest_report": "2026-12-10 (after ICC command-gap follow-up; exact time unspecified)",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
   "next_stage": 1,
   "personal_device_execution": "POSTPONED_INDEFINITELY",
   "modules": {
-    "ICC": "Owner test command reportedly reached Instinct and executed 02:27 via notification route; Commands persistence/visibility failed, end-to-end acceptance incomplete; manual activation/reopen architecture retained",
+    "ICC": "Command persistence repair reportedly implemented under existing single-writer architecture; component idempotency and failure path tests reported successful; fresh owner end-to-end dashboard journey pending",
     "IEE_analysis": "Layers 1–2 reported frozen; analysis 29/29 historical known fixture; real camera footage acceptance still open",
     "IEE_director_render": "Initial reported demo; Layer 2 frozen; Layer 3 not separately reaccepted",
     "IEE_QC": "Layer 4 active; ten checks, five verdicts, fail-closed gate, max two corrections, EDL adapter and dedup reported implemented; Stage 0 not accepted",
@@ -165,7 +165,7 @@
     "Legacy frozen_frames regression fixture disputed: expected FAIL, observed PASS with 1.2s repeated frames on static source; rebuild on moving source and rerun before nine-metric table; low-motion/cut-edge/static-transient evidence, caption_overflow, valid_declared_black, valid_no_captions remain to reconcile",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
     "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation",
-    "ICC owner command reached Instinct and reportedly executed at 02:27, but Commands record absent; notification path bypasses queue writer. End-to-end acceptance remains incomplete; scoped persistence repair proposed, owner approval/implementation pending.",
+    "ICC persistence fix and component dedup tests reported successful; fresh owner dashboard-to-command record/result/reopen/replay acceptance NOT TESTED; timestamp persistence not demonstrated.",
     "Real camera footage Layer 1 acceptance open; prior reported Drive download cap; use owner-authorized short sample if supplied, do not imply fixture-only result validates actual footage"
   ],
   "synchronization": {
@@ -189,15 +189,19 @@
   "stage_0_closure_gate": "Instinct reports gate recorded in ICC stage record itself at 01:31; actual ICC record not independently inspected",
   "owner_acceptance": {
     "ICC_command_bar": {
-      "delivery_execution": "REPORTED_PASS; test command executed 02:27",
-      "queue_registration": "FAIL / missing record for owner test; page cannot write underlying File per Instinct",
-      "commands_result_visibility": "FAIL / missing record",
-      "refresh": "NOT VERIFIED for owner journey",
-      "overall": "PARTIAL; not accepted",
-      "proposed_fix": "Use existing authorized backend single-writer path to persist notification-origin command and actual status/result with stable ID and idempotency, avoid manual fabricated history; no UI or IEE change unless required and separately approved",
-      "authorization": "Reviewer recommends narrow fix; owner relay and Instinct implementation pending. Do not interrupt Stage 0."
+      "previous_owner_command": "Reported executed 02:27; no queue entry; not reexecuted or retroactively logged",
+      "repair": "IMPLEMENTED_REPORTED; existing single writer",
+      "component_tests": {
+        "duplicate_record": "same command ID, no second row",
+        "duplicate_start": "rejected",
+        "start_after_completion": "rejected",
+        "failure_path": "failure reason present"
+      },
+      "fresh_owner_test": "NOT TESTED; submit new harmless read-only command from dashboard; verify persisted ID, result, status after reopen and duplicate activation does not rerun",
+      "display_limitations": "No dedicated submission-time or failure-reason column. Failure reason appears in result. Submission timestamp persistence not demonstrated in this report. No UI changes authorized; reviewer recommends defer cosmetic columns until core acceptance.",
+      "overall": "PARTIAL; owner end-to-end acceptance pending"
     },
     "academic_side_tasks": "Separate from IEE; awaiting owner decisions; no deletion authorized. Private details withheld from public repository."
   },
-  "latest_report_time_basis": "Owner-relayed follow-up; command execution reportedly 02:27, not report send time"
+  "latest_report_time_basis": "Owner-relayed follow-up, exact timestamp not supplied"
 }

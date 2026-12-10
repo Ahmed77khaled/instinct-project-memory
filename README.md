@@ -1,5 +1,5 @@
 # Instinct Project Memory
-Canonical owner-controlled continuity repository. Public technical edition, revision 4.0; latest follow-up 2026-12-10 after 02:28 EET (exact time unspecified). Owner explicitly approved upload despite public visibility. Never include private records, credentials, private dashboard URLs, raw account logs or private media. This is a sanitized project handoff, not a live connection to Instinct.
+Canonical owner-controlled continuity repository. Public technical edition, revision 4.1; latest ICC persistence follow-up 2026-12-10 (exact time unspecified). Owner explicitly approved upload despite public visibility. Never include private records, credentials, private dashboard URLs, raw account logs or private media. This is a sanitized project handoff, not a live connection to Instinct.
 
 ## Read in order
 1. [Current status](PROJECT_STATUS.json)
