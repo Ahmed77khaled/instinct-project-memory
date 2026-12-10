@@ -1,4 +1,4 @@
-# Change log — revision 4.4 (2026-12-10; exact time unspecified)
+# Change log — revision 4.5 (2026-12-10; exact time unspecified)
 
 All implementation claims below are owner-relayed reports, not new execution by ChatGPT. The baseline PROJECT_HANDOFF.md is historical and should not override this delta.
 
@@ -40,3 +40,5 @@ All implementation claims below are owner-relayed reports, not new execution by 
 - ICC fresh command journey PASS reported: received before execution attempts 0; completed once attempts 1, 44s, IEE report result; reopened same URL, stable ID/status/text; replay rejected, no new row, attempts 1. Historical 02:27 command not backfilled or rerun. Submission time reportedly stored, completion time shown; reviewer recommends defer display-only column. Owner-side visual evidence not supplied; broader ICC limitations remain. No new IEE evidence, Stage 0 OPEN. [Report](evidence/instinct-update-2026-12-10-icc-acceptance.md).
 
 - IEE short status: active work limited to freeze; two unspecified cases remain incorrect, no threshold tuning to pass. Real camera footage requested (about one minute sufficient), synchronous sound/visual motion needed, Arabic OCR remains unavailable. No new measured result; abbreviated blocker list does not close prior outstanding checks. Owner footage not yet supplied; suggested short original private clip with visible/audible sync events. Stage 0 OPEN. [Report](evidence/instinct-update-2026-12-10-freeze-footage.md).
+
+- Real public camera sample tested per Instinct: two-segment 12s render in 19.24s, exact stream durations; QC9 PASS; two caption safe-area cues PASS; real face detection up to 0.829. Actual face-overlap NOT TESTED after three blocked attempts; QC4 NOT TESTED, flash mode no matched events, manual estimate 200–380ms unvalidated vs 100ms limit. Fixed false PASS when expected captions have zero measurements (now NOT TESTED). Reviewer proposes supplementary motion/contact event method, preserving flash and existing gate/tolerance, pending owner relay and validation. Broader Stage 0 and prior freeze cases remain open. [Report](evidence/instinct-update-2026-12-10-real-footage.md).

@@ -18,3 +18,5 @@
 - 02:34 Instinct reports implementing QC9 source-aware exemption decision, preserving thresholds and legacy fixture, with static negative and moving/whole-shot positive controls. Acknowledgement received; full regression and implementation evidence still pending. No new design or permission change.
 
 - ICC command persistence journey PASS_REPORTED on fresh owner-originated command; retain no duplicate execution and no fabricated historical records. Reviewer recommends defer submission-time display column to cosmetic backlog, retain stored submission timestamp and existing completion display; no new implementation authorization. This does not close unrelated ICC acceptance criteria.
+
+- Real-footage follow-up: reviewer recommends narrowly scoped supplementary QC4 motion/contact event feasibility and validation, not replacement of flash mode or relaxation of 100ms gate. Distinguish causal event from general motion; compare source/output offsets, require grounded pairs and negative controls, preserve NOT TESTED/FAIL semantics. Owner relay/implementation pending. Do not extend scope to unrelated layers or Stage 1.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "4.4",
-  "latest_report": "2026-12-10 (after ICC persistence acceptance; exact time unspecified)",
+  "revision": "4.5",
+  "latest_report": "2026-12-10 (real footage follow-up; exact time unspecified)",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -9,9 +9,9 @@
   "personal_device_execution": "POSTPONED_INDEFINITELY",
   "modules": {
     "ICC": "Command persistence end-to-end test PASS reported by Instinct on fresh owner-originated command; receipt, completed execution, reopen persistence and duplicate activation verified by Instinct; owner-side visual confirmation not supplied; broader historical ICC limitations unchanged",
-    "IEE_analysis": "Layers 1–2 reported frozen; analysis 29/29 historical known fixture; real camera footage acceptance still open",
+    "IEE_analysis": "Real-camera input and two-segment render now reported successful on one public sample; broader real-footage Layer 1 acceptance and audit pending",
     "IEE_director_render": "Initial reported demo; Layer 2 frozen; Layer 3 not separately reaccepted",
-    "IEE_QC": "Layer 4 active; current reported work limited to two unresolved freeze-check cases; no new measured result or Stage 0 closure",
+    "IEE_QC": "Layer 4 active; real-footage render, freeze and caption safe-area checks reported successful; production content sync and actual face overlap NOT TESTED; no Stage 0 closure",
     "IEE_delivery_memory": "not finally accepted",
     "Concat": "historical standalone smoke; current integration unverified; assistant editor future",
     "IKB": "future; stage 1 feasibility; stage 3 implementation"
@@ -38,7 +38,7 @@
       "tolerance_ms": 100,
       "audio_duration_s": null,
       "video_duration_s": null,
-      "ordinary_render": "NOT TESTED on production renders; remains open",
+      "ordinary_render": "NOT TESTED including real-camera sample; existing flash detector cannot pair motion-only events; manual 200–380ms estimate unvalidated and outside 100ms tolerance",
       "QC9": "PASS; zero freezes on rebuilt fixture",
       "QC10": "PASS; updated declared EDL source fingerprint matches",
       "offset_matrix": "reported 0 through ±1000ms; raw results unavailable",
@@ -54,7 +54,13 @@
         "QC10": "FAIL; stale declared source hash",
         "disposition": "historical results retained; fixture rebuilt, no freeze rule change reported"
       },
-      "QC7": "Investigation not started as of 02:34; reported current detector confidence threshold 0.4, score omitted in QC check. Synthetic false positive unresolved; genuine-face footage needed for positive overlap controls; no protection bypass."
+      "QC7": "Real-face detections reported up to 0.829; two safe-area cues PASS; three attempted deliberate face-overlap renders not measurable, positive control NOT TESTED; prior synthetic false positive unresolved",
+      "motion_event_proposal": {
+        "status": "REVIEWER_RECOMMENDATION_PENDING_OWNER_RELAY_AND_IMPLEMENTATION",
+        "scope": "Add a bounded supplementary motion/contact–audio event measurement mode to QC4, not a replacement for validated flash mode; use an isolated/versioned change, no unrelated edits",
+        "criteria": "Ground truth visible contact or abrupt causal event (not generic optical-flow peak), corresponding audio onset, source/EDL-to-output event mapping, unique pairs, confidence and coverage, explicit missing/ambiguous events, no pairing solely within acceptance tolerance, keep 100ms acceptance. Measure source offset and output offset separately; report change relative to source, but do not silently accept out-of-sync source. Validate with known aligned and injected positive/negative offsets, ordinary motion without sound and unrelated sound, multiple retained segments, preserve flash regression. Missing evidence NOT TESTED, proven out-of-tolerance FAIL; distinguish measurement validity from sync verdict. No acceptance from manual estimate alone.",
+        "fallback": "Keep flash-specific controlled fixture as positive control; a real recorded clapper/impact clip with visible contact and sharp audio can be a later independent control; not required before scoped motion-method feasibility."
+      }
     },
     "resolution_matrix": {
       "status": "PARTIALLY VERIFIED (reported)",
@@ -181,18 +187,23 @@
       "scope": "Visible screenshot; full first message is truncated; raw logs, complete regression and exact implementation not independently inspected",
       "latest": "Two freeze cases remain incorrect according to latest report; case identities, expected/actual outcomes and measurements not provided. Do not infer that earlier 8/8 was invalidated or that these are the same cases. Instinct reports investigating distinction without tuning numbers merely to pass."
     },
-    "latest_focus": "Freeze only; other acceptance work remains outstanding. Latest abbreviated list of four blockers does not supersede previous open items without evidence."
+    "latest_focus": "Real footage tested; QC4 decision requested. Prior two unresolved freeze cases not explicitly closed by single real-footage PASS.",
+    "caption_zero_measurement": {
+      "status": "FIX_REPORTED",
+      "before": "Could pass with zero measured expected captions, allowing invalid gate opening",
+      "after": "NOT TESTED for expected captions when none measurable; gate remains closed",
+      "review": "Verify regression positive/negative and distinguish declared no-captions case (N/A where applicable) from missing measurement."
+    }
   },
   "blockers": [
-    "Production actual content sync remains NOT TESTED; rebuilt dedicated fixture QC4/9/10 PASS reported, not a production acceptance pass",
+    "Production content sync NOT TESTED on real footage; flash mode no pairs; supplementary motion-event mode recommended pending owner relay, validation and evidence; existing 100ms tolerance unchanged",
     "Contiguous caption boundaries explicitly NOT TESTED; isolated-caption tests do not resolve this",
-    "QC7 synthetic false positive unresolved; investigation not started, confidence 0.4 reported and score omitted; validate no-face and real-face overlap controls without weakening checks",
+    "QC7 real faces detected but actual deliberate caption/face overlap still NOT TESTED (three attempted renders blocked); synthetic false positive remains unresolved",
     "Matrix count reconciled: 3 base English-caption aspect cells + 12 variant cells; full per-cell report pending, transitions and animated typography remain pending; production QC4 NOT TESTED",
     "Replacement moving freeze fixture reportedly rejects 1.5s repetition at 3.5s, natural-static PASS and whole-shot held during source pan FAIL; legacy preserved; full regression and remaining edge cases pending",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
     "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation",
-    "Real camera footage Layer 1 acceptance open; prior reported Drive download cap; use owner-authorized short sample if supplied, do not imply fixture-only result validates actual footage",
-    "Latest status: two unresolved freeze cases not identified; obtain exact cases/expected vs actual outcomes in regression evidence; no threshold tuning solely to pass. Owner footage requested; no supplied sample yet."
+    "Real-camera sample render and selected checks PASS_REPORTED, not full Layer 1 acceptance; two previously unresolved freeze cases remain without explicit closure; regression pending."
   ],
   "synchronization": {
     "canonical_repository": "https://github.com/Ahmed77khaled/instinct-project-memory",
@@ -233,10 +244,23 @@
     "academic_side_tasks": "Separate from IEE; awaiting owner decisions; no deletion authorized. Private details withheld from public repository.",
     "ICC_remaining": "Owner may confirm existing Commands row visually; no further command required for same test. Existing live auto-refresh/wake, newly created empty File restore and other previously unverified ICC features not closed by this test. Submission column deferred cosmetic backlog.",
     "real_footage": {
-      "status": "REQUESTED_NOT_SUPPLIED",
-      "request": "Any real camera/mobile video, up to about one minute, when owner has time; include synchronous visible motion and sound for content-sync test",
-      "reviewer_suggestion": "20–30s original phone video, landscape 720p/30fps if practical, neutral background, consenting subject or owner's hands/face, speech and several visible claps/taps spaced through clip, moving and genuinely static intervals. Preserve original timing and avoid edited/messaging-transcoded copies where possible. Keep within previously reported ~26MB Drive download limit or use shorter original; exact transfer limit not independently verified. Share privately only; no access to personal device or public upload."
+      "status": "PUBLIC_REAL_FOOTAGE_SAMPLE_TESTED_REPORTED",
+      "source": "Wikimedia Commons Syncronized slap.webm (public sample supplied in conversation)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Syncronized_slap.webm",
+      "provenance": "Instinct reports original preserved, tests on copy, author and license recorded with results; no private-device footage requested for this sample",
+      "render": {
+        "segments": 2,
+        "duration_s": 12,
+        "runtime_s": 19.24,
+        "audio_duration_s": 12,
+        "video_duration_s": 12
+      },
+      "QC9": "PASS; zero undeclared freezes",
+      "caption_safe_area": "PASS; two measured cues inside safe area",
+      "face_detection": "real faces detected, confidence up to 0.829",
+      "face_overlap": "NOT TESTED; three attempted positive-control renders blocked by other measurement issues",
+      "content_sync": "NOT TESTED; flash/audio detector found no usable event pairs; rough manual estimate 200–380ms, not a validated offset; tolerance 100ms"
     }
   },
-  "latest_report_time_basis": "Owner-relayed status, no exact timestamp supplied"
+  "latest_report_time_basis": "Owner-relayed report; exact send time not supplied"
 }
