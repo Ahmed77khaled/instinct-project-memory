@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "3.8",
-  "latest_report": "2026-12-10T02:18:00+02:00",
+  "revision": "3.9",
+  "latest_report": "2026-12-10T02:28:00+02:00",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -9,9 +9,9 @@
   "personal_device_execution": "POSTPONED_INDEFINITELY",
   "modules": {
     "ICC": "reported operational baseline; owner command-bar end-to-end acceptance still pending, explicitly requested 02:18; manual activation/reload",
-    "IEE_analysis": "reported 29/29 known synthetic fixture",
-    "IEE_director_render": "initial reported demo",
-    "IEE_QC": "in progress, delivery blocked",
+    "IEE_analysis": "Layers 1–2 reported frozen; analysis 29/29 historical known fixture; real camera footage acceptance still open",
+    "IEE_director_render": "Initial reported demo; Layer 2 frozen; Layer 3 not separately reaccepted",
+    "IEE_QC": "Layer 4 active; ten checks, five verdicts, fail-closed gate, max two corrections, EDL adapter and dedup reported implemented; Stage 0 not accepted",
     "IEE_delivery_memory": "not finally accepted",
     "Concat": "historical standalone smoke; current integration unverified; assistant editor future",
     "IKB": "future; stage 1 feasibility; stage 3 implementation"
@@ -54,7 +54,7 @@
         "QC10": "FAIL; stale declared source hash",
         "disposition": "historical results retained; fixture rebuilt, no freeze rule change reported"
       },
-      "QC7": "FAIL; reported face detection on test pattern intersects caption despite all caption boxes inside safe area; suspected false positive, not independently verified; check unchanged"
+      "QC7": "FAIL on synthetic patterns, reported face detector false positive; only one measurement, not evidence of immunity on real footage"
     },
     "resolution_matrix": {
       "status": "PARTIALLY VERIFIED (reported)",
@@ -106,7 +106,7 @@
         },
         "remaining_six_cells": "two other variants across three ratios; individual outcomes not supplied in latest message; do not infer PASS",
         "reporting_fix": "QC9 failure label now identifies actual black and/or freeze finding rather than naming absent freezes",
-        "latest_assessment": "All 15 reportedly behaved as designed (01:50); not equivalent to 15 PASS. Nine cell outcomes described at 01:49; six still unspecified. Three aspect baselines remain blocked."
+        "latest_assessment": "15 cells reportedly behaved as designed; latest report lists four variants x three resolutions (12 cells), not enough to enumerate 15; transitions and animated typography explicitly not built; reconcile per-cell IDs/status without inventing fifth variant."
       }
     },
     "freeze_fixture_review": "Static-scene flash bursts elevated local baseline to 0.0333 and triggered undeclared freeze; rebuilt moving-source fixture passed, but static scenes with brief genuine transients remain a potential generalization edge case, not independently resolved",
@@ -125,7 +125,7 @@
       "threshold_note": "150ms reported for this Arabic fixture; prior 100ms caption fixture tolerance retained; reason for difference not supplied"
     },
     "regression_nine_metrics": {
-      "status": "NOT FINALIZED; fixture rebuild ongoing as reported 02:18",
+      "status": "NOT FINALIZED; legacy frozen_frames invalid/unobservable positive fixture still awaiting moving-source replacement and rerun",
       "reason": "legacy frozen_frames fixture injected 1.2s repetition into already static source; expected FAIL, observed PASS; fixture cannot establish an observable freeze defect",
       "reported_current": {
         "freeze_suite": "8/8",
@@ -135,17 +135,38 @@
         "legacy_miss": "1 disputed fixture-design miss; replacement result pending"
       },
       "next": "rebuild frozen_frames on demonstrably moving source, retain original as invalid fixture/history and natural-static negative control; rerun and report nine-metric regression without changing static-scene exemption merely to pass"
+    },
+    "qc_component_suites": {
+      "freeze": "8/8",
+      "subtitle": "5/5",
+      "gate": "9/9",
+      "adapter": "7/7",
+      "dedup": "7/7",
+      "content_preservation": "4/4",
+      "scope": "Reported test suites; not proof of production end-to-end acceptance; individual logs pending"
+    },
+    "production_qc_resource_sample": {
+      "runtime_seconds": 28,
+      "peak_memory_MB": 473,
+      "samples": 1,
+      "scope": "Single reported observation, not mean; peak measurement methodology not provided"
+    },
+    "freeze_exemption_review": {
+      "status": "REVIEWER_DECISION_PROPOSED_NOT_YET_ACKNOWLEDGED",
+      "rule": "Retain source/EDL-aligned natural-static exemption only where evidence supports stillness. Never categorically exempt synthetic or entire static scenes. Rebuild invalid injected-freeze fixture on moving source; preserve natural-static negative control; test low-motion and sparse transients; uncertain mandatory assessment NOT TESTED rather than PASS.",
+      "note": "No threshold change authorized; Instinct asked for owner decision. Reviewer recommendation pending owner relay."
     }
   },
   "blockers": [
     "Production actual content sync remains NOT TESTED; rebuilt dedicated fixture QC4/9/10 PASS reported, not a production acceptance pass",
     "Contiguous caption boundaries explicitly NOT TESTED; isolated-caption tests do not resolve this",
     "New QC7 FAIL on rebuilt dedicated fixture: suspected face-detector false positive overlapping caption; verify ground truth, detector output and positive/negative controls without weakening real face-overlap or safe-area checks",
-    "Baseline matrix 9 PASS + QC4 NOT TESTED per ratio; variant matrix 15 cells reported run; 9 cell outcomes described, 6 not supplied; reconcile full intended feature coverage, music/speech BLOCKED_NOT_TESTED, and declared-black PASS scope with mandatory QC gates",
+    "15-cell matrix enumeration inconsistent with four listed variants × three ratios =12; obtain complete per-cell table, clarify fifth variant and scope of PASS; transitions and animated typography explicitly pending; production QC4 mandatory NOT TESTED",
     "Legacy frozen_frames regression fixture disputed: expected FAIL, observed PASS with 1.2s repeated frames on static source; rebuild on moving source and rerun before nine-metric table; low-motion/cut-edge/static-transient evidence, caption_overflow, valid_declared_black, valid_no_captions remain to reconcile",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
     "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation",
-    "ICC owner-side command-bar acceptance still pending (separate ICC acceptance dependency; not a reason to stop independent IEE work)"
+    "ICC owner-side command-bar acceptance still pending (separate ICC acceptance dependency; not a reason to stop independent IEE work)",
+    "Real camera footage Layer 1 acceptance open; prior reported Drive download cap; use owner-authorized short sample if supplied, do not imply fixture-only result validates actual footage"
   ],
   "synchronization": {
     "canonical_repository": "https://github.com/Ahmed77khaled/instinct-project-memory",
@@ -169,5 +190,6 @@
   "owner_acceptance": {
     "ICC_command_bar": "PENDING_OWNER_TEST; use harmless test command, manually activate via WhatsApp, verify result after reopen; no automatic refresh/wake claim",
     "academic_side_tasks": "Separate from IEE; awaiting owner decisions; no deletion authorized. Private details withheld from public repository."
-  }
+  },
+  "latest_report_time_basis": "Receipt time of owner-relayed report; exact Instinct send time not specified"
 }

@@ -1,4 +1,4 @@
-# Change log — revision 3.8 (2026-12-10, 02:18 Cairo)
+# Change log — revision 3.9 (2026-12-10, 02:28 Cairo receipt)
 
 All implementation claims below are owner-relayed reports, not new execution by ChatGPT. The baseline PROJECT_HANDOFF.md is historical and should not override this delta.
 
@@ -28,3 +28,5 @@ All implementation claims below are owner-relayed reports, not new execution by 
 - 01:50: Instinct stopped nine-metric regression table because legacy frozen_frames fixture was built on already static source; injected 1.2s repetition, expected FAIL but observed PASS. Instinct attributes miss to unobservable fixture design; proposes rebuilding on moving source, not weakening static-scene exemption. Preserve original result and distinguish invalid test from confirmed detector false negative; replacement run pending. Reports freeze 8/8, caption 5/5, all 15 variant cells behaved as designed, 3/3 aspect baselines blocked, one disputed fixture miss. No acceptance declared. See [01:50 report](evidence/instinct-update-2026-12-10-0150.md).
 
 - 02:18: Instinct reconfirmed 15-cell matrix execution and paired black test, but no new measured results. Legacy freeze fixture rebuild still in progress; nine-metric table not finalized. Transitions and animated typography, OCR figures, 15-capability audit, Drive package, ICC patch, and final acceptance report still listed as remaining. Owner-side ICC command-bar journey requested; not tested by owner yet. Separate academic document decisions pending; no deletion authorized. No new closure evidence; Stage 0 OPEN. See [02:18 report](evidence/instinct-update-2026-12-10-0218.md).
+
+- 02:28 receipt: consolidated Layer 4 report; Layers 1–2 frozen; Stage 1 not started. Component suites freeze 8/8, subtitle 5/5, gate 9/9, adapter 7/7, dedup 7/7, preservation 4/4 reported. Resource reading 28s/473MB single sample. Matrix 15 claimed but four listed variants × three =12; reconcile full table; transitions and animated typography pending. Seven categories of outstanding work remain, including real footage, QC7, sync, adjacent cues, Arabic OCR, regression and delivery. Reviewer recommends retaining evidence-based static exemption, not blanket exemption or threshold relaxation; owner relay/acknowledgement pending. [Consolidated report](evidence/instinct-update-2026-12-10-0228.md).

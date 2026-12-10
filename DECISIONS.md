@@ -10,3 +10,5 @@
 - Instinct reports GitHub read-only access. Keep existing permissions; Instinct provides sanitized reports or proposed patches, ChatGPT uses its already authorized connector to commit and verify on the same repository when updates are received. No token sharing or new write access required; no unattended cross-service sync claim.
 
 - 01:31 Instinct acknowledged and reported recording the Stage 1 tracks A/B under the same stage, retaining all s0–s14 records, preserving Stages 2/3, placing the Stage 0 closure constraint in the stage record itself and recording permanent read-only GitHub arrangement. No new execution or access permissions authorized.
+
+- 02:28 reviewer clarification proposed (owner relay/Instinct acknowledgement pending): keep genuine natural-static source interval exemption in QC9 where supported by EDL-aligned evidence; no blanket exemption, no threshold relaxation to pass, retain old invalid positive fixture result and use moving positive/static negative controls. Ambiguous mandatory results remain NOT TESTED. No new authorization or stage.
