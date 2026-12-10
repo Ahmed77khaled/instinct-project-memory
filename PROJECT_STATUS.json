@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "revision": "3.7",
-  "latest_report": "2026-12-10T01:50:00+02:00",
+  "revision": "3.8",
+  "latest_report": "2026-12-10T02:18:00+02:00",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
   "next_stage": 1,
   "personal_device_execution": "POSTPONED_INDEFINITELY",
   "modules": {
-    "ICC": "reported operational baseline, manual activation/reload, owner acceptance incomplete",
+    "ICC": "reported operational baseline; owner command-bar end-to-end acceptance still pending, explicitly requested 02:18; manual activation/reload",
     "IEE_analysis": "reported 29/29 known synthetic fixture",
     "IEE_director_render": "initial reported demo",
     "IEE_QC": "in progress, delivery blocked",
@@ -125,7 +125,7 @@
       "threshold_note": "150ms reported for this Arabic fixture; prior 100ms caption fixture tolerance retained; reason for difference not supplied"
     },
     "regression_nine_metrics": {
-      "status": "NOT FINALIZED",
+      "status": "NOT FINALIZED; fixture rebuild ongoing as reported 02:18",
       "reason": "legacy frozen_frames fixture injected 1.2s repetition into already static source; expected FAIL, observed PASS; fixture cannot establish an observable freeze defect",
       "reported_current": {
         "freeze_suite": "8/8",
@@ -144,7 +144,8 @@
     "Baseline matrix 9 PASS + QC4 NOT TESTED per ratio; variant matrix 15 cells reported run; 9 cell outcomes described, 6 not supplied; reconcile full intended feature coverage, music/speech BLOCKED_NOT_TESTED, and declared-black PASS scope with mandatory QC gates",
     "Legacy frozen_frames regression fixture disputed: expected FAIL, observed PASS with 1.2s repeated frames on static source; rebuild on moving source and rerun before nine-metric table; low-motion/cut-edge/static-transient evidence, caption_overflow, valid_declared_black, valid_no_captions remain to reconcile",
     "matched OCR before/after, all 15 EDL capabilities, Drive delivery and ICC patch, final recovery/acceptance",
-    "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation"
+    "Arabic OCR content verification NOT TESTED: missing ara traineddata; validate language mapping, supported-language controls and Arabic text accuracy before claiming coverage; 150ms fixture timing tolerance differs from prior 100ms, document approved basis without retroactive relaxation",
+    "ICC owner-side command-bar acceptance still pending (separate ICC acceptance dependency; not a reason to stop independent IEE work)"
   ],
   "synchronization": {
     "canonical_repository": "https://github.com/Ahmed77khaled/instinct-project-memory",
@@ -164,5 +165,9 @@
     "sequencing": "Both tracks under existing Stage 1, no new stages or renumbering; execute after Stage 0 acceptance; Stage 2 authorized cloud feasibility, Stage 3 shared skill library and IKB implementation",
     "acknowledgement": "Instinct reported both tracks registered under Stage 1 at 01:31; all 15 stage records s0–s14 retained; Stage 2 and 3 confirmed unchanged"
   },
-  "stage_0_closure_gate": "Instinct reports gate recorded in ICC stage record itself at 01:31; actual ICC record not independently inspected"
+  "stage_0_closure_gate": "Instinct reports gate recorded in ICC stage record itself at 01:31; actual ICC record not independently inspected",
+  "owner_acceptance": {
+    "ICC_command_bar": "PENDING_OWNER_TEST; use harmless test command, manually activate via WhatsApp, verify result after reopen; no automatic refresh/wake claim",
+    "academic_side_tasks": "Separate from IEE; awaiting owner decisions; no deletion authorized. Private details withheld from public repository."
+  }
 }
