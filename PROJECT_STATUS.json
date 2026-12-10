@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "4.5",
-  "latest_report": "2026-12-10 (real footage follow-up; exact time unspecified)",
+  "revision": "4.6",
+  "latest_report": "2026-12-10 (QC4 motion-mode follow-up; exact time unspecified)",
   "source": "Owner-relayed Instinct reports; not independent runtime verification",
   "active_stage": 0,
   "stage_state": "OPEN",
@@ -11,13 +11,13 @@
     "ICC": "Command persistence end-to-end test PASS reported by Instinct on fresh owner-originated command; receipt, completed execution, reopen persistence and duplicate activation verified by Instinct; owner-side visual confirmation not supplied; broader historical ICC limitations unchanged",
     "IEE_analysis": "Real-camera input and two-segment render now reported successful on one public sample; broader real-footage Layer 1 acceptance and audit pending",
     "IEE_director_render": "Initial reported demo; Layer 2 frozen; Layer 3 not separately reaccepted",
-    "IEE_QC": "Layer 4 active; real-footage render, freeze and caption safe-area checks reported successful; production content sync and actual face overlap NOT TESTED; no Stage 0 closure",
+    "IEE_QC": "Layer 4 active; supplementary QC4 motion mode implemented per report, rejection behavior validated in three cases but positive measurement unsuccessful in all three; production sync NOT TESTED",
     "IEE_delivery_memory": "not finally accepted",
     "Concat": "historical standalone smoke; current integration unverified; assistant editor future",
     "IKB": "future; stage 1 feasibility; stage 3 implementation"
   },
   "metrics": {
-    "freeze_regression": "8/8 reported after majority-internal-seconds rule; 25th percentile reverted",
+    "freeze_regression": "Latest dedicated suite 10/10 reported; prior 8/8 historical; identities and closure of previously reported two problematic cases not explicitly supplied",
     "caption_timing": "5/5 isolated cases reported; gt4 contiguous cue boundaries explicitly remain NOT TESTED (01:30)",
     "caption_delay_ms": 600,
     "caption_tolerance_ms": 100,
@@ -38,7 +38,7 @@
       "tolerance_ms": 100,
       "audio_duration_s": null,
       "video_duration_s": null,
-      "ordinary_render": "NOT TESTED including real-camera sample; existing flash detector cannot pair motion-only events; manual 200–380ms estimate unvalidated and outside 100ms tolerance",
+      "ordinary_render": "NOT TESTED; supplementary motion mode built but all three positive measurement cases unsuccessful; three rejection controls behaved correctly; dense rhythmic sample ambiguous",
       "QC9": "PASS; zero freezes on rebuilt fixture",
       "QC10": "PASS; updated declared EDL source fingerprint matches",
       "offset_matrix": "reported 0 through ±1000ms; raw results unavailable",
@@ -56,10 +56,38 @@
       },
       "QC7": "Real-face detections reported up to 0.829; two safe-area cues PASS; three attempted deliberate face-overlap renders not measurable, positive control NOT TESTED; prior synthetic false positive unresolved",
       "motion_event_proposal": {
-        "status": "REVIEWER_RECOMMENDATION_PENDING_OWNER_RELAY_AND_IMPLEMENTATION",
+        "status": "IMPLEMENTED_REPORTED; positive measurement validation unsuccessful",
         "scope": "Add a bounded supplementary motion/contact–audio event measurement mode to QC4, not a replacement for validated flash mode; use an isolated/versioned change, no unrelated edits",
         "criteria": "Ground truth visible contact or abrupt causal event (not generic optical-flow peak), corresponding audio onset, source/EDL-to-output event mapping, unique pairs, confidence and coverage, explicit missing/ambiguous events, no pairing solely within acceptance tolerance, keep 100ms acceptance. Measure source offset and output offset separately; report change relative to source, but do not silently accept out-of-sync source. Validate with known aligned and injected positive/negative offsets, ordinary motion without sound and unrelated sound, multiple retained segments, preserve flash regression. Missing evidence NOT TESTED, proven out-of-tolerance FAIL; distinguish measurement validity from sync verdict. No acceptance from manual estimate alone.",
         "fallback": "Keep flash-specific controlled fixture as positive control; a real recorded clapper/impact clip with visible contact and sharp audio can be a later independent control; not required before scoped motion-method feasibility."
+      },
+      "motion_mode_validation": {
+        "status": "PARTIALLY_VALIDATED_REJECTION_ONLY",
+        "cases": 6,
+        "correct_rejection_cases": 3,
+        "positive_measurement_cases_unsuccessful": 3,
+        "visual_events_per_20s": [
+          4,
+          9
+        ],
+        "audio_events_per_20s": [
+          29,
+          77
+        ],
+        "cause_reported": "Dense rhythmic audio and whole-body motion detections rather than specific contact events; matching ambiguous",
+        "production_sync": "NOT TESTED; no reliable measurements, real-render verdict unchanged",
+        "regressions": {
+          "flash": "8/8",
+          "freeze": "10/10",
+          "caption": "5/5"
+        },
+        "raw_logs": "not supplied"
+      },
+      "next_decision": {
+        "status": "REVIEWER_RECOMMENDATION_PENDING_OWNER_RELAY",
+        "selected": 2,
+        "rule": "Require explicitly identified isolated real audiovisual anchor (clap/slate/contact), with known source event and unique retained mapping, for motion-mode measurement in Stage 0. Preserve option 3 as rejection/NOT TESTED behavior when evidence ambiguous; do not claim sparse audio alone guarantees measurement. Defer option 1 hand/wrist tracking to later scoped capability work after Stage 0 acceptance; no new stage numbering.",
+        "validation": "Known sync and signed injected offsets, multiple retained segments where feasible, independent pairing window, source vs output offsets, event coverage/uncertainty; unchanged 100ms threshold. Single anchor proves local offset only, not drift or entire render. Missing/ambiguous anchor NOT TESTED, reliably out-of-tolerance FAIL. Preserve original rejected clip and flash regressions; no synthetic flash inserted into original to claim real-footage acceptance. Continue other Stage 0 tasks if suitable footage unavailable."
       }
     },
     "resolution_matrix": {
@@ -150,7 +178,7 @@
       "next": "Integrate replacement fixture with full regression; retain historical 1.2s static case separately, distinguish 1.5s new fixture, verify remaining low-motion/cut-edge/static-transient controls and nine-metric table."
     },
     "qc_component_suites": {
-      "freeze": "8/8",
+      "freeze": "10/10 latest reported; earlier 8/8 historical",
       "subtitle": "5/5",
       "gate": "9/9",
       "adapter": "7/7",
@@ -187,7 +215,7 @@
       "scope": "Visible screenshot; full first message is truncated; raw logs, complete regression and exact implementation not independently inspected",
       "latest": "Two freeze cases remain incorrect according to latest report; case identities, expected/actual outcomes and measurements not provided. Do not infer that earlier 8/8 was invalidated or that these are the same cases. Instinct reports investigating distinction without tuning numbers merely to pass."
     },
-    "latest_focus": "Real footage tested; QC4 decision requested. Prior two unresolved freeze cases not explicitly closed by single real-footage PASS.",
+    "latest_focus": "QC4 decision: isolated labeled anchor recommendation; no detector expansion; remaining Stage 0 checklist unchanged",
     "caption_zero_measurement": {
       "status": "FIX_REPORTED",
       "before": "Could pass with zero measured expected captions, allowing invalid gate opening",
@@ -196,7 +224,7 @@
     }
   },
   "blockers": [
-    "Production content sync NOT TESTED on real footage; flash mode no pairs; supplementary motion-event mode recommended pending owner relay, validation and evidence; existing 100ms tolerance unchanged",
+    "Production QC4 NOT TESTED; motion mode three correct rejections, zero of three positive measurements successful; require isolated labeled anchor and known-offset validation, preserve 100ms threshold, defer tracking expansion",
     "Contiguous caption boundaries explicitly NOT TESTED; isolated-caption tests do not resolve this",
     "QC7 real faces detected but actual deliberate caption/face overlap still NOT TESTED (three attempted renders blocked); synthetic false positive remains unresolved",
     "Matrix count reconciled: 3 base English-caption aspect cells + 12 variant cells; full per-cell report pending, transitions and animated typography remain pending; production QC4 NOT TESTED",
@@ -262,5 +290,5 @@
       "content_sync": "NOT TESTED; flash/audio detector found no usable event pairs; rough manual estimate 200–380ms, not a validated offset; tolerance 100ms"
     }
   },
-  "latest_report_time_basis": "Owner-relayed report; exact send time not supplied"
+  "latest_report_time_basis": "Owner-relayed report, exact timestamp not supplied"
 }

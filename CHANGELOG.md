@@ -1,4 +1,4 @@
-# Change log — revision 4.5 (2026-12-10; exact time unspecified)
+# Change log — revision 4.6 (2026-12-10; exact time unspecified)
 
 All implementation claims below are owner-relayed reports, not new execution by ChatGPT. The baseline PROJECT_HANDOFF.md is historical and should not override this delta.
 
@@ -42,3 +42,5 @@ All implementation claims below are owner-relayed reports, not new execution by 
 - IEE short status: active work limited to freeze; two unspecified cases remain incorrect, no threshold tuning to pass. Real camera footage requested (about one minute sufficient), synchronous sound/visual motion needed, Arabic OCR remains unavailable. No new measured result; abbreviated blocker list does not close prior outstanding checks. Owner footage not yet supplied; suggested short original private clip with visible/audible sync events. Stage 0 OPEN. [Report](evidence/instinct-update-2026-12-10-freeze-footage.md).
 
 - Real public camera sample tested per Instinct: two-segment 12s render in 19.24s, exact stream durations; QC9 PASS; two caption safe-area cues PASS; real face detection up to 0.829. Actual face-overlap NOT TESTED after three blocked attempts; QC4 NOT TESTED, flash mode no matched events, manual estimate 200–380ms unvalidated vs 100ms limit. Fixed false PASS when expected captions have zero measurements (now NOT TESTED). Reviewer proposes supplementary motion/contact event method, preserving flash and existing gate/tolerance, pending owner relay and validation. Broader Stage 0 and prior freeze cases remain open. [Report](evidence/instinct-update-2026-12-10-real-footage.md).
+
+- QC4 supplementary motion mode implemented per Instinct. Flash 8/8, freeze 10/10, caption 5/5 reported. Six motion validation cases: three correct rejections, all three positive measurements unsuccessful; 4–9 visual candidates vs 29–77 audio events per 20s, ambiguous rhythmic footage. Production sync remains NOT TESTED. Reviewer chooses option 2 isolated labeled real event for Stage 0, preserves rejection behavior of option 3, defers hand/wrist expansion (option 1); owner relay pending. Preserve 100ms and known-offset/coverage validation. Prior acceptance blockers remain. [Report](evidence/instinct-update-2026-12-10-qc4-motion-validation.md).
